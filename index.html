@@ -918,13 +918,15 @@ html.locked .lock-screen{
 var STORAGE_KEY = 'woongjin12Dashboard.v1';
 var WEATHER_KEY = 'woongjin12Dashboard.weather.v1';
 var MONTH_SNAP_KEY = 'woongjin12Dashboard.monthSnapshot.v1';   /* 달이 바뀔 때 남기는 지난달 숫자 */
-/* 시드 9 = 12월 SMART EDU 2과정(12/9~11)·1과정(12/23~25)과 컨테스트·올스타 마감 5건
+/* 시드 10 = 12월 열정35 팀장교육(12/2 10:00 · 지역국 공통)과 리더스 교육(12/14 14:00 · 국장님) 2건을
+   지역국 공통일정으로 추가,
+   시드 9 = 12월 SMART EDU 2과정(12/9~11)·1과정(12/23~25)과 컨테스트·올스타 마감 5건
    (12/4 · 12/11 · 12/24 · 12/30 · 12/31)을 지역국 공통일정으로 추가,
    시드 8 = 12월 심야에듀특강 2건(12/8·12/15)을 지역국 공통일정으로 추가,
    시드 7 = 12월 본사·본부 컨테스트 반영(All Star 기한 12/24 · 팀장 '업무등록' 이름),
    시드 6 = 소스에서 개인정보(이름·고객·일정·실적) 시드를 걷어낸 버전.
    저장된 기기의 기록은 그대로 두고 이름·기한·공통일정만 새 기준으로 옮긴다. */
-var SEED_VERSION = 9;
+var SEED_VERSION = 10;
 var REGION_NAME = '대구중부 12지역국';
 var MY_DEADLINE = '2026-12-24';
 var MY_ID = 'soyeon';
@@ -1043,9 +1045,12 @@ function byStart(a,b){
    개인 일정·고객은 각자 기기에서 직접 넣거나 설정(⚙️) > '데이터 가져오기'로 채운다.
    (이미 쓰던 기기의 localStorage 기록은 그대로 남는다 — 시드가 바뀌어도 지워지지 않는다.) */
 /* 지역국 공통일정 — 개인 이름·고객 정보가 없는 안내성 일정만 여기에 둔다.
-   새로 여는 기기는 이 목록으로 시작하고, 이미 쓰던 기기는 시드 8·9 로 올라올 때
+   새로 여는 기기는 이 목록으로 시작하고, 이미 쓰던 기기는 시드 8·9·10 으로 올라올 때
    아래(SEED_COMMON_SCHEDULES)의 일정을 한 번만 덧붙인다. */
 var SEED_COMMON_SCHEDULES = [
+  { id:'sc_dec02_yeoljeong35', short:'열정35', kind:'date', date:'2026-12-02', endDate:null,
+    start:'10:00', end:'', title:'열정35 팀장교육', owner:'common',
+    note:'12월 지역국 공통 · 열정35 팀장교육 (10:00)' },
   { id:'sc_dec08_simyae1', short:'심야1차', kind:'date', date:'2026-12-08', endDate:null,
     start:'20:00', end:'', title:'12월 심야에듀특강 1차 - 단단문해력 (영유아)', owner:'common',
     note:'12월 겨울방학 온라인 에듀특강 火通한밤 · 기질과 환경으로 준비하는 우리아이 단단문해력 (1차 영유아)' },
@@ -1058,6 +1063,9 @@ var SEED_COMMON_SCHEDULES = [
   { id:'sc_dec11_contest2', short:'2차마감', kind:'date', date:'2026-12-11', endDate:null,
     start:'', end:'', title:'컨테스트 2차 마감', owner:'common',
     note:'경북 IB2(4구좌/팀 7구좌) · 본사 2차(5구좌/팀 10구좌) · 경북 IB3(신상품 10세트) 마감' },
+  { id:'sc_dec14_leaders', short:'리더스', kind:'date', date:'2026-12-14', endDate:null,
+    start:'14:00', end:'', title:'리더스 교육', owner:'ima',
+    note:'12월 리더스 교육 (14:00~ · 국장님)' },
   { id:'sc_dec15_simyae2', short:'심야2차', kind:'date', date:'2026-12-15', endDate:null,
     start:'20:00', end:'', title:'12월 심야에듀특강 2차 - 단단문해력 (초등)', owner:'common',
     note:'12월 겨울방학 온라인 에듀특강 火通한밤 · 기질과 환경으로 준비하는 우리아이 단단문해력 (2차 초등)' },
@@ -1342,8 +1350,8 @@ function normalize(src){
     if (!s.owner) s.owner = 'common';
     s.title = s.title || '새 일정';
   });
-  /* 시드 8: 12월 심야에듀특강 2건, 시드 9: 12월 SMART EDU 2과정·1과정과 컨테스트·올스타 마감 5건을
-     기존 기기에도 한 번만 덧붙인다. 같은 id 나 같은 날짜·제목의 일정이 이미 있으면 건너뛰고,
+  /* 시드 8: 12월 심야에듀특강 2건, 시드 9: 12월 SMART EDU 2과정·1과정과 컨테스트·올스타 마감 5건,
+     시드 10: 12월 열정35 팀장교육·리더스 교육 2건을 기존 기기에도 한 번만 덧붙인다. 같은 id 나 같은 날짜·제목의 일정이 이미 있으면 건너뛰고,
      사용자가 지운 일정은 그 뒤(해당 시드 저장 후)에는 되살리지 않는다.
      기존 일정·실적·할 일은 건드리지 않는다. */
   var seedBefore = Number(src.seedVersion) || 0;
@@ -1351,6 +1359,7 @@ function normalize(src){
   if (seedBefore < 8) newSeedIds = newSeedIds.concat(['sc_dec08_simyae1','sc_dec15_simyae2']);
   if (seedBefore < 9) newSeedIds = newSeedIds.concat(['sc_dec09_edu2','sc_dec23_edu1',
     'sc_dec04_contest1','sc_dec11_contest2','sc_dec24_allstar','sc_dec30_contest3','sc_dec31_last']);
+  if (seedBefore < 10) newSeedIds = newSeedIds.concat(['sc_dec02_yeoljeong35','sc_dec14_leaders']);
   if (newSeedIds.length) {
     SEED_COMMON_SCHEDULES.forEach(function(seed){
       if (newSeedIds.indexOf(seed.id) < 0) return;
