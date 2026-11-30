@@ -412,7 +412,7 @@ main.pager.dragging .page,main.pager.dragging .page *{user-select:none;-webkit-u
 .kg-tag{font-size:9.5px;font-weight:800;color:#5E7452;background:#EEF4E4;border-radius:6px;padding:1px 5px;letter-spacing:-.01em}
 @media (max-width:360px){.st-num.kg-num{font-size:13.5px}.kg-num .kg-em{font-size:9px}}
 
-/* 숙박권 두 단계(7구좌 숙박권 · 9구좌 숙박권+10만원) — All Star(1구좌) 다음 */
+/* 카드 배지·머리줄 — All Star · 12월 컨테스트 */
 .st-who{flex-wrap:wrap;row-gap:6px}
 .st-who .w-nm{min-width:112px}
 .st-badges{margin-left:auto;display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end;min-width:0}
@@ -434,7 +434,7 @@ main.pager.dragging .page,main.pager.dragging .page *{user-select:none;-webkit-u
 .hotel .ht-mark{position:absolute;top:0;bottom:0;width:2px;background:#E8B236;opacity:.9}
 .hotel .ht-mark-as{opacity:.5}
 .hotel .ht-mark-7{background:#C9962E;opacity:1;box-shadow:0 0 0 1px rgba(255,255,255,.55)}
-/* 두 마일스톤 줄 — 7구좌 숙박권 / 9구좌 숙박권+10만원 */
+/* 단계 줄 공통 — .hotel 구조를 12월 컨테스트 카드와 함께 쓴다 */
 .hotel .ht-mile{margin-top:8px;display:flex;flex-direction:column;gap:4px}
 .hotel .ht-ms{display:flex;align-items:center;gap:6px;min-width:0;padding:3px 8px 3px 7px;border-radius:10px;
   background:rgba(255,255,255,.62);box-shadow:inset 0 0 0 1px #DFECE5}
@@ -462,36 +462,70 @@ main.pager.dragging .page,main.pager.dragging .page *{user-select:none;-webkit-u
 .hotel.htl-on .ht-track>i.ht-bfill{background:linear-gradient(90deg,#F2CC66,#E3A32F)}
 .hotel.htl-on .ht-sub{color:#27714F;font-size:12px}
 .hotel.htl-on .ht-stages{color:#2C7A55;background:#F3FCF7;box-shadow:inset 0 0 0 1px #BCE5CE}
-/* 9구좌까지 채운 상태 — 판 테두리와 문구를 금색으로 */
+/* 단계 줄 달성 강조 */
 .hotel.htl-b2{box-shadow:0 9px 22px rgba(200,158,52,.26),inset 0 0 0 1.5px #E9C368}
 .hotel.htl-b2 .ht-sub{color:#8A6413}
 .hotel.htl-b2 .ht-stages{color:#8A6413;background:#FFFBF0;box-shadow:inset 0 0 0 1px #EED9A2}
-/* 팀장 숙박권 — 개인 구좌 + 하이어링 두 조건 */
-.kwh-conds{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.kwh-cond{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:4px;padding:3px 6px 3px 8px;
-  border-radius:11px;background:rgba(255,255,255,.66);box-shadow:inset 0 0 0 1px #DCEBE2}
-.kwh-cond.on{background:rgba(214,242,227,.86);box-shadow:inset 0 0 0 1px #9CD8B8}
-.kwh-cond-hire{flex:0 0 auto}
-.kwh-lb{font-size:11.5px;font-weight:800;color:#4E7C64;white-space:nowrap;letter-spacing:-.02em}
-.kwh-ctl{margin-left:auto;display:inline-flex;align-items:center;gap:1px}
-.kwh-st{width:23px;height:23px;padding:0;border:0;border-radius:8px;background:#EAF5EE;color:#2C7A55;
-  font:800 15px/1 inherit;display:grid;place-items:center;transition:transform .1s}
-.kwh-st:active{transform:scale(.9);background:#DCF0E5}
-.kwh-n{min-width:26px;height:23px;padding:0 2px;border:0;border-radius:7px;background:none;
-  font-family:inherit;font-size:12.5px;font-weight:800;color:#22714E;line-height:1}
-.kwh-n:active{background:#EAF5EE}
-.kwh-hit{font-size:11px;font-weight:800;color:#8CA396;white-space:nowrap}
-.kwh-cond.on .kwh-hit{color:#2C7A55}
-.kwh-val{margin-left:auto;font-size:11.5px;font-weight:800;color:#3E7C5E;white-space:nowrap}
-.kwh-cond.on .kwh-val{color:#1F7A4F}
-@media (max-width:360px){.kwh-lb{font-size:11px}.kwh-val{font-size:11px}.kwh-st{width:22px;height:22px}}
 @media (max-width:430px){.hotel{padding:9px 11px}.st-badges{gap:4px}}
 @media (max-width:360px){.hotel .ht-t{font-size:13px}.hotel .ht-num{font-size:11.5px}.hotel .ht-d{font-size:11px}.hotel .ht-stages{display:none}}
 
-/* ── 통합 카드: All Star + 🏨 숙박권 을 한 장으로 ──
-   위(All Star)와 아래(숙박권)를 같은 판에 얹고, 얇은 구분선으로만 나눈다.
+/* ── 12월 본사·본부 컨테스트 카드 (예전 숙박권 카드 자리를 이어받음) ──
+   구조(머리·진행 바·단계 줄·발통)는 .hotel 스타일을 그대로 쓰고 색만 금색으로 바꾼다. */
+.ctc{background:#FFFBF2;box-shadow:inset 0 0 0 1.5px #F0E1C6}
+.ctc .ht-t{color:#7A5211}
+.ctc .ht-num{color:#A9761E;font-size:11px}
+.ctc .ht-track{background:#F7ECD8;box-shadow:inset 0 1px 2px rgba(160,130,80,.14)}
+.ctc .ht-track>i{background:linear-gradient(90deg,#F6D893,#E7AE3C)}
+.ctc .ht-track .ct-tick{position:absolute;top:0;bottom:0;width:2px;background:#D9C095;opacity:.75}
+.ctc .ht-track .ct-tick.on{background:#B57F16;opacity:.95}
+.ct-trk + .ct-trk{margin-top:9px;padding-top:8px;border-top:1px dashed #EBDCC0}
+.ct-trk-h{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-top:3px}
+.ct-trk-t{font-size:11.5px;font-weight:800;color:#8A6A2F;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ct-trk-n{flex:0 0 auto;font-size:11px;font-weight:800;color:#A9761E}
+.ct-ctl{margin-left:auto;display:inline-flex;align-items:center;gap:1px;flex:0 0 auto}
+.ct-st{width:21px;height:21px;padding:0;border:0;border-radius:7px;background:#FFF1D4;color:#A9761E;
+  font:800 13px/1 inherit;display:grid;place-items:center;transition:transform .1s}
+.ct-st:active{transform:scale(.9);background:#FFE7B4}
+.ct-n{min-width:24px;height:21px;padding:0 2px;border:0;border-radius:6px;background:none;
+  font-family:inherit;font-size:12px;font-weight:800;color:#8A5E12;line-height:1}
+.ct-n:active{background:#FFF1D4}
+.ct-ctl .ct-trk-n{margin-left:1px;font-size:10.5px}
+.ct-mss{margin-top:7px;display:flex;flex-direction:column;gap:3px}
+.ct-ms{display:flex;align-items:center;gap:6px;min-width:0;padding:2px 7px 2px 6px;border-radius:9px;
+  background:rgba(255,255,255,.62);box-shadow:inset 0 0 0 1px #EFE3CC}
+.ct-b{flex:0 0 auto;min-width:19px;height:19px;padding:0 4px;border-radius:7px;background:#F6EAD3;
+  color:#A98A4E;font-size:10.5px;font-weight:800;display:grid;place-items:center;letter-spacing:-.02em}
+.ct-lb{min-width:0;font-size:11px;color:#9C8A6C;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ct-lb b{color:#8A6A2F;font-weight:800}
+.ct-due{margin-left:auto;flex:0 0 auto;font-size:10.5px;font-weight:800;color:#B5A183;white-space:nowrap}
+.ct-ms.done{background:linear-gradient(90deg,#FFF3D2,#FFEAB8);box-shadow:inset 0 0 0 1.5px #E9C87E}
+.ct-ms.done .ct-b{background:#E7A93B;color:#fff}
+.ct-ms.done .ct-lb::after{content:' ✓';font-weight:800;color:#B07817}
+.ct-ms.done .ct-lb,.ct-ms.done .ct-due{color:#7A5211}
+.ct-ms.next{background:#FFFBEF;box-shadow:inset 0 0 0 1.5px #F3CE86}
+.ct-ms.next .ct-b{background:#FFF0C9;color:#B1791C;box-shadow:inset 0 0 0 1px #EFC873}
+.ct-ms.next .ct-lb{color:#7A5211}
+.ct-ms.next .ct-due{color:#B0651F}
+.ct-ms.past .ct-due{color:#C4695E}
+.ct-note{margin:8px 0 0;font-size:10.5px;font-weight:700;line-height:1.45;color:#A08A63;word-break:keep-all}
+.ctc .ht-foot .ht-sub{color:#9A8358}
+.ctc .ht-foot .ht-stages{color:#8A6413;background:#fff;box-shadow:inset 0 0 0 1px #EEDDB6}
+.ctc.ctc-on{background:linear-gradient(135deg,#FFF8DF 0%,#FFEDB6 60%,#FFE19A 100%);
+  box-shadow:0 9px 22px rgba(200,158,52,.22),inset 0 0 0 1.5px #E9C368}
+.tk.ctc{display:inline-flex;align-items:center;gap:3px;background:#FFF3D2;color:#8A6413;box-shadow:0 2px 7px rgba(200,158,52,.20)}
+.tk.ctc.all{background:linear-gradient(135deg,#FFF3D2,#FFE08C);color:#7A5211;box-shadow:0 3px 9px rgba(232,178,54,.30)}
+.who .who-cnt.ctc{background:linear-gradient(135deg,#FFF3D2,#FFE08C);color:#8A6413}
+@media (max-width:360px){
+  .ct-lb{font-size:10.5px}
+  .ct-due{font-size:10px}
+  .ctc .ht-num{font-size:10.5px}
+  .ct-trk-t{font-size:11px}
+}
+
+/* ── 통합 카드: All Star + 🏆 12월 컨테스트를 한 장으로 ──
+   위(All Star)와 아래(컨테스트)를 같은 판에 얹고, 얇은 구분선으로만 나눈다.
    판 색은 두 상태에 따라 달라진다: 미달성(크림) / All Star만(금) /
-   숙박권만(민트) / 둘 다(금→민트). */
+   컨테스트 완주만(금은) / 둘 다. */
 .starcard{position:relative;margin:0 0 6px;border-radius:18px;overflow:hidden;
   background:linear-gradient(180deg,#FBF7EF 0%,#FAF4EA 100%);box-shadow:inset 0 0 0 1.5px #EFE2CE;
   transition:background .32s ease,box-shadow .32s ease}
@@ -507,14 +541,18 @@ main.pager.dragging .page,main.pager.dragging .page *{user-select:none;-webkit-u
   box-shadow:0 8px 20px rgba(232,178,54,.26),inset 0 0 0 1.5px #F0C24E}
 .starcard.sc-ht{background:linear-gradient(135deg,#EBF9F1 0%,#D5F1E3 55%,#C4EBD8 100%);
   box-shadow:0 8px 20px rgba(79,169,122,.20),inset 0 0 0 1.5px #8FD0AE}
+.starcard.sc-ct{background:linear-gradient(135deg,#FFF9E8 0%,#FFEFC2 60%,#FFE7AD 100%);
+  box-shadow:0 8px 20px rgba(200,158,52,.20),inset 0 0 0 1.5px #E9C87E}
+.starcard.sc-as.sc-ct{background:linear-gradient(158deg,#FFF8DF 0%,#FFE9AE 40%,#FFF3D9 70%,#FFE7B0 100%);
+  box-shadow:0 9px 22px rgba(200,170,95,.24),inset 0 0 0 1.5px #E9CF8C}
 .starcard.sc-as.sc-ht{background:linear-gradient(158deg,#FFF8DF 0%,#FFE9AE 36%,#E7F7EC 66%,#C9EEDA 100%);
   box-shadow:0 9px 22px rgba(150,165,95,.22),inset 0 0 0 1.5px #D9D8A0}
-/* 9구좌(숙박권+10만원)까지 채웠을 때 — 판 테두리에 금빛 */
+/* 단계를 모두 채운 상태 — 판 테두리에 금빛 */
 .starcard.sc-b2{box-shadow:0 10px 24px rgba(196,160,60,.26),inset 0 0 0 1.5px #E6C468}
 .starcard.sc-as .sc-div{background:linear-gradient(90deg,rgba(200,150,40,0),rgba(200,150,40,.42) 12%,rgba(200,150,40,.42) 88%,rgba(200,150,40,0))}
 .starcard.sc-ht .sc-div{background:linear-gradient(90deg,rgba(60,140,105,0),rgba(60,140,105,.34) 12%,rgba(60,140,105,.34) 88%,rgba(60,140,105,0))}
 .starcard.sc-as.sc-ht .sc-div{background:linear-gradient(90deg,rgba(200,150,40,0),rgba(200,150,40,.46) 22%,rgba(60,140,105,.40) 78%,rgba(60,140,105,0))}
-/* 금색 판 위의 숙박권 줄 — 회색 글씨가 묻히지 않게 */
+/* 금색 판 위의 단계 줄 — 회색 글씨가 묻히지 않게 */
 .starcard.sc-as .hotel.htl-off .ht-num{color:#2F7452}
 .starcard.sc-as .hotel.htl-off .ht-d{color:#8A6A2F}
 .starcard.sc-as .hotel.htl-off .ht-sub{color:#8C7440}
@@ -609,6 +647,21 @@ main.pager.dragging .page,main.pager.dragging .page *{user-select:none;-webkit-u
 .nt-item .nt-body{font-size:12.5px}
 .pill{font-size:11.5px;font-weight:800;border-radius:999px;padding:5px 10px;background:#F4EFE5;color:#8E7F70;white-space:nowrap}
 .pill.ok{background:#E7F5EC;color:#4E8C6B}
+
+/* ---------- 12월 컨테스트 체크리스트 (업무·마감 탭) ---------- */
+.cc-sum{cursor:pointer;font-size:14px;font-weight:800;letter-spacing:-.02em;line-height:1.5;padding:2px 0 2px 2px}
+.cc-sum small{margin-left:6px;font-size:11.5px;font-weight:800;color:var(--muted)}
+.cc-grp{margin-top:9px}
+.cc-grp-h{font-size:12px;font-weight:800;color:var(--accent-deep);margin:8px 0 5px;padding-top:7px;border-top:1px dashed var(--line)}
+.cc-grp:first-of-type .cc-grp-h{margin-top:4px;padding-top:0;border-top:0}
+.cc-grp-h small{margin-left:4px;color:var(--muted);font-weight:700;font-size:11px}
+.cc-row{padding:6px 9px;border-radius:11px;background:#FBF7EF;margin-bottom:5px}
+.cc-row.me{background:#FFF7E4;box-shadow:inset 0 0 0 1.2px #EFD9A6}
+.cc-b{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.cc-b b{font-size:12.5px;letter-spacing:-.01em}
+.cc-me{font-size:9.5px;font-weight:800;color:#8A6413;background:#FFEBBC;border-radius:6px;padding:1px 5px;white-space:nowrap}
+.cc-cond{margin:2px 0 0;font-size:11px;color:var(--ink2);font-weight:700;line-height:1.45;word-break:keep-all}
+.cc-meta{margin:3px 0 0;display:flex;flex-wrap:wrap;gap:1px 10px;font-size:10.5px;color:var(--muted);font-weight:700;line-height:1.45}
 
 /* ---------- visit board ---------- */
 .v-card{border:1.5px solid var(--line);border-radius:18px;padding:12px 12px 9px;margin-bottom:10px;background:#FFFDF9}
@@ -865,11 +918,12 @@ html.locked .lock-screen{
 var STORAGE_KEY = 'woongjin12Dashboard.v1';
 var WEATHER_KEY = 'woongjin12Dashboard.weather.v1';
 var MONTH_SNAP_KEY = 'woongjin12Dashboard.monthSnapshot.v1';   /* 달이 바뀔 때 남기는 지난달 숫자 */
-/* 시드 6 = 소스에서 개인정보(이름·고객·일정·실적) 시드를 걷어낸 버전.
-   이 버전에는 저장된 기기의 데이터를 바꾸는 마이그레이션이 없다(기록은 그대로). */
-var SEED_VERSION = 6;
+/* 시드 7 = 12월 본사·본부 컨테스트 반영(All Star 기한 12/24 · 팀장 '업무등록' 이름),
+   시드 6 = 소스에서 개인정보(이름·고객·일정·실적) 시드를 걷어낸 버전.
+   저장된 기기의 기록은 그대로 두고 이름·기한만 12월 기준으로 옮긴다. */
+var SEED_VERSION = 7;
 var REGION_NAME = '대구중부 12지역국';
-var MY_DEADLINE = '2026-11-24';
+var MY_DEADLINE = '2026-12-24';
 var MY_ID = 'soyeon';
 var TAB_ORDER = ['home','schedule','work','visit'];
 var WD = ['일','월','화','수','목','금','토'];
@@ -995,27 +1049,58 @@ var SEED_TASKS = [];
 var STATS_SETUP_VERSION = 4;
 var QTY_LIMIT = 999;
 var RATIO_GOAL = 90;   /* 비율형 항목(독서케어)의 목표 % */
-var ALLSTAR_DUE_DEFAULT = '2026-11-24';   /* 이번 달 All Star 달성 기한 (매달 바꿀 수 있음) */
-/* All Star(구좌 1) 다음 단계 — 본인(HOTEL_OWNER) 숙박권 두 마일스톤.
-   7구좌를 채우면 숙박권, 9구좌를 채우면 숙박권 + 10만원.
-   진행 바는 9구좌를 끝점으로 두고, 7구좌 자리에 기준선을 함께 그린다
-   (7구좌까지는 초록, 그 위 9구좌까지는 금색으로 채워 두 단계가 한 바에 보인다).
-   저장되는 값은 하나도 늘리지 않고, 이미 있는 '구좌'(st_so_gujwa) 수치로만 계산한다
-   (기존에 입력해 둔 실적이 그대로 살아 있게 하기 위해서) */
-var HOTEL_GOAL = 7;             /* 7구좌 → 숙박권 */
-var HOTEL_BONUS_GOAL = 9;       /* 9구좌 → 숙박권 + 10만원 */
-var HOTEL_BONUS_PRIZE = '10만원';
-var HOTEL_MAX = HOTEL_BONUS_GOAL;   /* 진행 바 끝점 = 마지막 마일스톤 */
-var HOTEL_OWNER = 'soyeon';
-var HOTEL_STAT_ID = 'st_so_gujwa';
-/* 팀장(KWON_OWNER) 숙박권 — 개인 3구좌 + 하이어링 1명 둘 다.
-   개인 구좌는 All Star 4항목(팀 구좌 15 등)과 별개라 따로 세는 수를 저장한다
-   (state.kwonOwnGujwa · 실적 항목 stats.kwon 은 건드리지 않는다). */
+var ALLSTAR_DUE_DEFAULT = '2026-12-24';   /* 이번 달 All Star 달성 기한 (매달 바꿀 수 있음) */
+/* 12월 본사·본부 컨테스트 — 숫자는 이미 있는 실적 칸을 그대로 본다.
+   · 본인 구좌       → st_so_gujwa
+   · 팀장 개인 구좌  → state.kwonOwnGujwa (All Star 항목과 별개로 세는 수)
+   · 팀장 팀 구좌    → st_kwon_gujwa
+   · 국장 지역국 구좌 → st_ima_gujwa
+   저장하는 값을 새로 늘리지 않고(이미 입력해 둔 실적이 그대로 살아 있게),
+   구좌 수에 따라 어느 시상 단계까지 왔는지만 계산한다. */
 var KWON_OWNER = 'kwon';
-var KWON_HOTEL_GOAL = 3;      /* 개인 3구좌 */
-var KWON_HIRE_GOAL = 1;       /* 하이어링 1명 */
-var KWON_HIRE_STAT_ID = 'st_kwon_hire';
 var KWON_GUJWA_STAT_ID = 'st_kwon_gujwa';   /* 팀장 '팀 구좌' 항목 — 팀원 실적만 쌓이는 칸 */
+var CONTEST_MONTH = '2026-12';              /* 이 카드가 다루는 달 */
+var CONTEST_HEAD = '12월 본사·본부 컨테스트';
+/* steps: n=구좌 수, due=마감일(YYYY-MM-DD), tag=시상 이름, prize=시상 내용 */
+var CONTEST_TRACKS = {
+  soyeon: [
+    { key:'so_gujwa', emoji:'📚', title:'개인 구좌', statId:'st_so_gujwa', max:12, steps:[
+      { n:1,  due:'2026-12-04', tag:'경북 IB1',      prize:'크리스마스 케익' },
+      { n:3,  due:'2026-12-04', tag:'본사 1차',      prize:'5만원 + 럭키복권 1매' },
+      { n:4,  due:'2026-12-11', tag:'경북 IB2',      prize:'신세계 3만원' },
+      { n:5,  due:'2026-12-11', tag:'본사 2차',      prize:'10만원 + 럭키복권 1매' },
+      { n:8,  due:'2026-12-31', tag:'경북 우수상',   prize:'상장 + 5만원' },
+      { n:9,  due:'2026-12-30', tag:'본사 3차',      prize:'15만원' },
+      { n:12, due:'2026-12-30', tag:'본사 3차',      prize:'25만원' }
+    ] }
+  ],
+  kwon: [
+    { key:'kwon_own', emoji:'👤', title:'개인 구좌', own:true, max:3, steps:[
+      { n:1, due:'2026-12-04', tag:'경북 IB1',   prize:'크리스마스 케익' },
+      { n:3, due:'2026-12-04', tag:'본사 1차',   prize:'5만원 + 럭키복권 1매' }
+    ] },
+    { key:'kwon_team', emoji:'👥', title:'팀 구좌', statId:'st_kwon_gujwa', max:35, steps:[
+      { n:7,  due:'2026-12-11', tag:'경북 IB2',          prize:'신세계 5만원' },
+      { n:10, due:'2026-12-11', tag:'본사 2차',          prize:'10만원 + 럭키복권 1매' },
+      { n:15, due:'2026-12-31', tag:'지도팀장 All-Star', prize:'상장 + 5만원' },
+      { n:25, due:'2026-12-30', tag:'본사 3차',          prize:'15만원' },
+      { n:35, due:'2026-12-30', tag:'본사 3차',          prize:'25만원' }
+    ] }
+  ],
+  ima: [
+    { key:'ima_gujwa', emoji:'🏢', title:'지역국 구좌', statId:'st_ima_gujwa', max:80, steps:[
+      { n:35, due:'2026-12-31', tag:'지역국장 우수상', prize:'상장 + 5만원' },
+      { n:40, due:'2026-12-31', tag:'회식비 C라인',    prize:'30만 / 20만원' },
+      { n:60, due:'2026-12-31', tag:'회식비 B라인',    prize:'50만 / 40만원' },
+      { n:80, due:'2026-12-31', tag:'회식비 A라인',    prize:'80만 / 70만원' }
+    ] }
+  ]
+};
+/* 카드 아래 한 줄 안내 — 이 카드에 담지 못한 같은 달 조건 */
+var CONTEST_NOTES = {
+  kwon: 'IB2 팀 7구좌는 개인 1구좌가 있어야 인정 · 15구좌는 All-Star·우수상 조건이에요',
+  ima: '회식비는 신상품 15건(10건이면 20·40·70만원) · IB3 신상품 10세트는 12/11까지 · 활동인원 10명·하이어링 3명·독서케어 90%(24일 마감)'
+};
 var STATS_SEED = {
   ima: [
     { id:'st_ima_gujwa',  label:'월 구좌',  emoji:'📚', goal:35, cur:0, unit:'구좌' },
@@ -1026,7 +1111,7 @@ var STATS_SEED = {
   kwon: [
     { id:'st_kwon_gujwa',  label:'팀 구좌',  emoji:'📚', goal:15, cur:0, unit:'구좌' },
     { id:'st_kwon_people', label:'활동인원', emoji:'👥', goal:5,  cur:0, unit:'명' },
-    { id:'st_kwon_hire',   label:'하이어링', emoji:'🤝', goal:2,  cur:0, unit:'명' },
+    { id:'st_kwon_hire',   label:'업무등록', emoji:'🤝', goal:2,  cur:0, unit:'명' },
     { id:'st_kwon_diag',   label:'팀 진단',  emoji:'🧪', goal:20, cur:0, unit:'건' }
   ],
   soyeon: [
@@ -1044,7 +1129,7 @@ function defaultState(){
     seedVersion: SEED_VERSION,
     statsSetup: STATS_SETUP_VERSION,
     allStarDue: ALLSTAR_DUE_DEFAULT,
-    kwonOwnGujwa: 0,          /* 팀장 숙박권 — 개인 구좌(All Star 항목과 별개) */
+    kwonOwnGujwa: 0,          /* 팀장 개인 구좌(12월 개인 3구좌 단계 · All Star 항목과 별개) */
     ownerNames: null,         /* 담당자 이름(이 기기에만) — 없으면 역할 이름으로 보인다 */
     resetMonth: null,         /* 마지막으로 실적을 0에서 시작한 달 (YYYY-MM) */
     monthRolledAt: null,      /* 그 달로 넘어간 시각 */
@@ -1196,7 +1281,14 @@ function normalize(src){
   out.statsSetup = STATS_SETUP_VERSION;
   delete out.targets;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(out.allStarDue || ''))) out.allStarDue = ALLSTAR_DUE_DEFAULT;
-  /* 팀장 숙박권 개인 구좌 — 저장값이 깨졌으면 0부터 (기본값과 호환) */
+  /* 12월 버전: 11월 기본 기한(11/24)이 저장돼 있으면 12월 기한(12/24)으로 옮긴다.
+     다른 날짜를 직접 골라 둔 기기는 건드리지 않는다(이후 달은 매월 1일 자동 이동이 맡는다). */
+  if (String(out.allStarDue) === '2026-11-24') out.allStarDue = ALLSTAR_DUE_DEFAULT;
+  /* 12월 정기시상3 기준: 팀장 '하이어링' 칸은 이제 '업무등록' — 이름만 바꾸고 숫자는 그대로 둔다 */
+  (out.stats[KWON_OWNER] || []).forEach(function(it){
+    if (it && it.id === 'st_kwon_hire' && String(it.label || '').replace(/\s+/g,'') === '하이어링') it.label = '업무등록';
+  });
+  /* 팀장 개인 구좌 — 저장값이 깨졌으면 0부터 (기본값과 호환) */
   out.kwonOwnGujwa = roundQty(src.kwonOwnGujwa === undefined ? 0 : src.kwonOwnGujwa);
   /* 세팅 버전이 올라올 때 한 번만: 독서케어를 총 인원 기준 비율형으로 */
   if (setupVer < STATS_SETUP_VERSION) migrateRatioItems(out.stats);
@@ -1310,7 +1402,7 @@ function rolloverMonthIfNeeded(st, parsed){
       if (it.type === 'ratio') it.total = 0;   /* 이번 달 케어 인원도 새로 셈 */
     });
   });
-  st.kwonOwnGujwa = 0;                          /* 프로모션(숙박권) 구좌도 그 달부터 다시 */
+  st.kwonOwnGujwa = 0;                          /* 12월 개인 구좌(컨테스트)도 그 달부터 다시 */
   /* All Star 달성 기한도 새 달로 (같은 날짜, 그 달에 없는 날이면 말일로) */
   var due = String(st.allStarDue || '');
   if (/^\d{4}-\d{2}-\d{2}$/.test(due) && due.slice(0, 7) !== m) {
@@ -1499,47 +1591,91 @@ function allStarOf(ownerId){
   return { total:items.length, done:done, left:items.length - done, on:(items.length > 0 && done === items.length) };
 }
 
-/* ---------- 5a. 숙박권 두 단계 — All Star(구좌 1) 다음 ----------
-   본인(HOTEL_OWNER)의 '구좌' 항목만 대상. All Star 목표는 그대로 1구좌로 두고,
-   그 뒤에 이어지는 7구좌(숙박권) · 9구좌(숙박권+10만원)를 같은 숫자로 함께 체킹한다. */
-function hotelItem(){
-  var items = statsOf(HOTEL_OWNER), i;
-  for (i=0;i<items.length;i++){ if (items[i].id === HOTEL_STAT_ID) return items[i]; }
-  /* 항목을 지웠다 새로 만든 경우: 이름이 '구좌'인 일반 항목 */
-  for (i=0;i<items.length;i++){
-    var lb = String(items[i].label || '').replace(/\s+/g, '');
-    if (lb === '구좌' && !statIsRatio(items[i])) return items[i];
-  }
+/* ---------- 5a. 12월 컨테스트 — 구좌 수로 시상 단계를 본다 ----------
+   새로 저장하는 값은 없고, 담당자별 '구좌' 숫자만 읽어
+   어느 단계(구좌 수)까지 왔는지 계산한다. */
+function statItemOf(ownerId, id){
+  var items = statsOf(ownerId);
+  for (var i=0;i<items.length;i++){ if (items[i].id === id) return items[i]; }
   return null;
 }
-function hotelView(){
-  var it = hotelItem();
-  if (!it) return null;
-  var cur = statCur(it);
-  var max = HOTEL_MAX;
-  var pct = max > 0 ? Math.min(100, Math.round(cur / max * 1000) / 10) : 0;
-  /* 두 단계: 7구좌 = 숙박권, 9구좌 = 숙박권 + 10만원 */
-  var done = cur >= HOTEL_GOAL;
-  var bonusDone = cur >= HOTEL_BONUS_GOAL;
-  var left7 = done ? 0 : roundQty(HOTEL_GOAL - cur);
-  var left9 = bonusDone ? 0 : roundQty(HOTEL_BONUS_GOAL - cur);
-  var over = bonusDone ? roundQty(cur - HOTEL_BONUS_GOAL) : 0;
-  var sub;
-  if (bonusDone) sub = '🏨 숙박권 + 💰' + HOTEL_BONUS_PRIZE + ' 달성!' + (over > 0 ? ' · +' + fmtNum(over) + '구좌 더 셈' : '');
-  else if (done) sub = '🏨 숙박권 달성! · ' + HOTEL_BONUS_PRIZE + '까지 ' + fmtNum(left9) + '구좌 남음';
-  else sub = '숙박권까지 ' + fmtNum(left7) + '구좌 남음';
-  return { cur:cur, goal:HOTEL_GOAL, bonusGoal:HOTEL_BONUS_GOAL, max:max, pct:pct,
-           done:done, bonusDone:bonusDone, left7:left7, left9:left9, over:over, sub:sub };
+function contestCurOf(ownerId, track){
+  if (track.own) return kwonOwnGujwa();
+  var it = statItemOf(ownerId, track.statId);
+  return it ? statCur(it) : 0;
 }
-function hotelReached(){ var v = hotelView(); return !!(v && v.done); }
-function hotelBonusReached(){ var v = hotelView(); return !!(v && v.bonusDone); }
+function contestModel(ownerId){
+  var defs = CONTEST_TRACKS[ownerId] || [];
+  var t0 = today();
+  var tracks = defs.map(function(def){
+    var cur = contestCurOf(ownerId, def);
+    var steps = def.steps.map(function(s){
+      var reached = cur >= s.n;
+      return { n:s.n, due:s.due, tag:s.tag, prize:s.prize,
+               reached:reached, next:false, past:(!reached && s.due < t0) };
+    });
+    var nextStep = null;
+    for (var i=0;i<steps.length;i++){
+      if (!steps[i].reached){ nextStep = steps[i]; steps[i].next = true; break; }
+    }
+    var passed = 0;
+    steps.forEach(function(s){ if (s.reached) passed++; });
+    var pct = def.max > 0 ? Math.min(100, Math.round(cur / def.max * 1000) / 10) : 0;
+    return { key:def.key, emoji:def.emoji, title:def.title, own:!!def.own, cur:cur, max:def.max,
+             pct:pct, steps:steps, next:nextStep, passed:passed };
+  });
+  var passedAll = 0, totalAll = 0, topDone = tracks.length > 0;
+  tracks.forEach(function(t){
+    passedAll += t.passed; totalAll += t.steps.length;
+    if (t.passed < t.steps.length) topDone = false;
+  });
+  /* 다음에 볼 단계: 마감이 가장 이른 것 (같은 날이면 구좌가 적은 것) */
+  var nextTrack = null, nextStep = null;
+  tracks.forEach(function(t){
+    if (!t.next) return;
+    if (!nextStep || t.next.due < nextStep.due || (t.next.due === nextStep.due && t.next.n < nextStep.n)) {
+      nextStep = t.next; nextTrack = t;
+    }
+  });
+  var headNum, sub;
+  if (tracks.length === 1) headNum = fmtNum(tracks[0].cur) + ' / ' + tracks[0].max + '구좌';
+  else headNum = tracks.map(function(t){ return t.emoji + ' ' + fmtNum(t.cur) + '/' + t.max; }).join(' · ');
+  if (!totalAll) sub = '';
+  else if (topDone) sub = '12월 단계를 모두 달성했어요 🎉';
+  else if (nextStep) {
+    var left = roundQty(nextStep.n - nextTrack.cur);
+    sub = (tracks.length > 1 ? nextTrack.emoji + ' ' : '')
+        + '다음 ' + nextStep.tag + '까지 ' + fmtNum(left) + '구좌 · '
+        + mdLabel(nextStep.due) + '(' + WD[parseYmd(nextStep.due).getDay()] + ') ' + dueDday(nextStep.due);
+  } else sub = '';
+  return { tracks:tracks, passed:passedAll, total:totalAll, topDone:topDone,
+           headNum:headNum, sub:sub, next:nextStep, nextTrack:nextTrack };
+}
+/* 단계별 달성 수 — 숫자를 바꾸기 전에 찍어 두었다가 새로 넘은 단계만 축하한다 */
+function contestSnap(ownerId){
+  return contestModel(ownerId).tracks.map(function(t){ return t.passed; });
+}
+function contestCelebrateIfNew(ownerId, snap){
+  if (!Array.isArray(snap)) return false;
+  var m = contestModel(ownerId), hit = null;
+  m.tracks.forEach(function(t, i){
+    if (t.passed > (snap[i] || 0)) {
+      var s = t.steps[t.passed - 1];
+      if (!hit || s.n > hit.step.n) hit = { track:t, step:s };
+    }
+  });
+  if (!hit) return false;
+  celebrate('🏆', '12월 ' + fmtNum(hit.step.n) + '구좌 달성!',
+    hit.step.tag + ' · ' + hit.step.prize + (hit.step.due ? ' · ' + mdLabel(hit.step.due) + ' 마감' : ''));
+  chime();
+  return true;
+}
 
-/* ---------- 5a-2. 팀장 숙박권 — 개인 3구좌 + 하이어링 1명 ----------
-   하이어링은 기존 All Star 항목(st_kwon_hire)을 그대로 보고,
-   개인 구좌만 따로 세는 수(state.kwonOwnGujwa)로 확인한다. */
+/* ---------- 5a-2. 팀장 개인 구좌 ----------
+   All Star 4항목(팀 구좌 15 등)과 별개라 따로 세는 수(state.kwonOwnGujwa)로 확인한다. */
 function kwonOwnGujwa(){ return roundQty(state && state.kwonOwnGujwa); }
 /* ---------- 5a-3. 팀장 '구좌 실적' = 개인 실적 + 팀 실적 ----------
-   개인 실적은 state.kwonOwnGujwa(숙박권 개인 조건과 같은 수),
+   개인 실적은 state.kwonOwnGujwa(12월 개인 구좌와 같은 수),
    팀 실적은 All Star 항목 st_kwon_gujwa(팀원 구좌)에 그대로 저장돼 있다.
    저장은 두 칸 그대로 두고, 화면과 목표 달성 판정만 '개인 + 팀' 합계로 본다. */
 function kwonTeamGujwaItem(){
@@ -1568,62 +1704,6 @@ function statEffCur(ownerId, it){
 function statEffReached(ownerId, it){
   if (isKwonGujwaItem(ownerId, it)) return kwonGujwaTotal() >= statGoal(it);
   return statReached(it);
-}
-function kwonHireItem(){
-  var items = statsOf(KWON_OWNER), i;
-  for (i=0;i<items.length;i++){ if (items[i].id === KWON_HIRE_STAT_ID) return items[i]; }
-  for (i=0;i<items.length;i++){
-    if (String(items[i].label || '').replace(/\s+/g, '') === '하이어링') return items[i];
-  }
-  return null;
-}
-function kwonHotelView(){
-  var own = kwonOwnGujwa();
-  var hireItem = kwonHireItem();
-  var hire = hireItem ? statCur(hireItem) : 0;
-  var gDone = own >= KWON_HOTEL_GOAL;
-  var hDone = hire >= KWON_HIRE_GOAL;
-  var done = gDone && hDone;
-  var pg = Math.min(1, own / KWON_HOTEL_GOAL);
-  var ph = Math.min(1, hire / KWON_HIRE_GOAL);
-  var pct = Math.round((pg + ph) / 2 * 1000) / 10;
-  var need = [];
-  if (!gDone) need.push(fmtNum(roundQty(KWON_HOTEL_GOAL - own)) + '구좌');
-  if (!hDone) need.push('하이어링 ' + fmtNum(roundQty(KWON_HIRE_GOAL - hire)) + '명');
-  var sub;
-  if (done) {
-    var over = [];
-    if (own > KWON_HOTEL_GOAL) over.push('개인 +' + fmtNum(roundQty(own - KWON_HOTEL_GOAL)) + '구좌');
-    if (hire > KWON_HIRE_GOAL) over.push('하이어링 +' + fmtNum(roundQty(hire - KWON_HIRE_GOAL)) + '명');
-    sub = '🏨 숙박권 달성!' + (over.length ? ' · 목표보다 ' + over.join(' · ') + ' 더 셈' : '');
-  } else {
-    sub = need.join(' · ') + ' 남음';
-  }
-  return { cur:own, goal:KWON_HOTEL_GOAL, hire:hire, hireGoal:KWON_HIRE_GOAL,
-           gDone:gDone, hDone:hDone, done:done, pct:pct, sub:sub };
-}
-function kwonHotelReached(){ var v = kwonHotelView(); return !!(v && v.done); }
-function kwonHotelCelebrateIfNew(wasReached){
-  if (wasReached) return false;
-  if (!kwonHotelReached()) return false;
-  celebrate('🏨', '숙박권 달성!', ownerById(KWON_OWNER).short + ' 개인 ' + KWON_HOTEL_GOAL + '구좌 · 하이어링 ' + KWON_HIRE_GOAL + '명을 모두 채웠어요');
-  chime();
-  return true;
-}
-/* 7구좌(숙박권) · 9구좌(숙박권+10만원)를 처음 넘긴 순간에만 축하.
-   이미 넘어 있던 상태에서 숫자만 고치면 울리지 않는다. */
-function hotelCelebrateIfNew(wasReached, wasBonus){
-  var v = hotelView();
-  if (!v) return false;
-  if (v.bonusDone && !wasBonus) {
-    celebrate('💰', HOTEL_BONUS_PRIZE + '까지 달성!', HOTEL_GOAL + '구좌 숙박권에 ' + HOTEL_BONUS_GOAL + '구좌 ' + HOTEL_BONUS_PRIZE + ' 조건까지 채웠어요');
-    chime();
-    return true;
-  }
-  if (!v.done || wasReached) return false;
-  celebrate('🏨', '숙박권 달성!', HOTEL_GOAL + '구좌 목표를 넘겼어요 · 다음은 ' + HOTEL_BONUS_GOAL + '구좌에서 ' + HOTEL_BONUS_PRIZE);
-  chime();
-  return true;
 }
 
 /* ---------- 5b. 구좌·진단 — 위 담당자 실적에 변동분(Δ)만 더하기 ----------
@@ -2022,83 +2102,51 @@ function allStarBanner(ownerId){
     + '</div>';
 }
 
-function hotelBanner(ownerId){
-  if (ownerId === KWON_OWNER) return kwonHotelBanner();
-  if (ownerId !== HOTEL_OWNER) return '';
-  var v = hotelView();
-  if (!v) return '';
-  /* 한 바 위의 기준선: All Star 1구좌 · 7구좌 숙박권(막대 끝이 9구좌 +10만원) */
-  var markAs = Math.round(1 / v.max * 1000) / 10;
-  var mark7 = Math.round(HOTEL_GOAL / v.max * 1000) / 10;
-  /* 초록 = 7구좌까지 쌓인 몫, 금색 = 7구좌를 넘어 9구좌로 가는 몫 */
-  var wMain = Math.round(Math.min(v.cur, HOTEL_GOAL) / v.max * 1000) / 10;
-  var wBonus = Math.round(Math.max(0, Math.min(v.cur, HOTEL_MAX) - HOTEL_GOAL) / v.max * 1000) / 10;
-  var desc = HOTEL_GOAL + '구좌를 채우면 숙박권, ' + HOTEL_BONUS_GOAL + '구좌를 채우면 '
-    + HOTEL_BONUS_PRIZE + '까지 함께 받아요';
-  var cls = 'hotel htl-' + ((v.done || v.bonusDone) ? 'on' : 'off') + (v.bonusDone ? ' htl-b2' : '');
-  return '<div class="'+cls+'" id="hotelStage">'
-    + '<div class="ht-h">'
-    +   '<span class="ht-ic" aria-hidden="true">🏨</span>'
-    +   '<b class="ht-t">숙박권 '+HOTEL_GOAL+' · '+HOTEL_BONUS_GOAL+'구좌</b>'
-    +   '<span class="ht-num" data-role="htNum">'+fmtNum(v.cur)+' / '+v.max+'구좌</span>'
+function contestTrackHtml(t, showNum){
+  var ticks = t.steps.map(function(s){
+    var left = Math.round(s.n / t.max * 1000) / 10;
+    return '<span class="ct-tick'+(s.reached ? ' on' : '')+'" style="left:'+left+'%" aria-hidden="true"></span>';
+  }).join('');
+  var rows = t.steps.map(function(s){
+    var cls = s.reached ? ' done' : (s.next ? ' next' : (s.past ? ' past' : ''));
+    return '<div class="ct-ms'+cls+'" data-step="'+s.n+'">'
+      + '<span class="ct-b">'+fmtNum(s.n)+'</span>'
+      + '<span class="ct-lb"><b>'+esc(s.tag)+'</b> '+esc(s.prize)+'</span>'
+      + '<span class="ct-due">'+mdLabel(s.due)+(s.past ? ' 지남' : '')+'</span>'
+      + '</div>';
+  }).join('');
+  return '<div class="ct-trk" data-track="'+esc(t.key)+'">'
+    + '<div class="ct-trk-h"><span class="ct-trk-t">'+t.emoji+' '+esc(t.title)+'</span>'
+    + (t.own
+        ? '<span class="ct-ctl">'
+          + '<button class="ct-st" data-act="kwonGujwaStep" data-d="-1" aria-label="개인 구좌 1 빼기">−</button>'
+          + '<button class="ct-n" data-act="kwonGujwaEdit" aria-label="개인 구좌 직접 고치기 (지금 '+fmtNum(t.cur)+'구좌)">'+fmtNum(t.cur)+'</button>'
+          + '<button class="ct-st" data-act="kwonGujwaStep" data-d="1" aria-label="개인 구좌 1 더하기">＋</button>'
+          + '<span class="ct-trk-n" data-role="ctTrkNum">/ '+t.max+'구좌</span></span>'
+        : (showNum ? '<span class="ct-trk-n" data-role="ctTrkNum">'+fmtNum(t.cur)+' / '+t.max+'구좌</span>' : ''))
     + '</div>'
-    + '<p class="ht-d">'+esc(desc)+'</p>'
-    + '<div class="ht-track" role="progressbar" aria-label="숙박권 진행" aria-valuemin="0" aria-valuemax="'+v.max+'" aria-valuenow="'+v.cur+'" aria-valuetext="'+esc(fmtNum(v.cur)+' / '+v.max+'구좌')+'"'
-    +   ' style="background:linear-gradient(90deg,#E7F1EB 0,#E7F1EB '+mark7+'%,#FAF0DA '+mark7+'%,#FAF0DA 100%)">'
-    +   '<i data-role="htFill" style="width:'+wMain+'%"></i>'
-    +   '<i class="ht-bfill" data-role="htBonusFill" style="left:'+mark7+'%;width:'+wBonus+'%"></i>'
-    +   '<span class="ht-mark ht-mark-as" style="left:'+markAs+'%" title="All Star 1구좌" aria-hidden="true"></span>'
-    +   '<span class="ht-mark ht-mark-7" data-role="htMark7" style="left:'+mark7+'%" title="'+HOTEL_GOAL+'구좌 숙박권" aria-hidden="true"></span>'
+    + '<div class="ht-track ct-track" role="progressbar" aria-label="'+esc(t.title + ' 진행')+'"'
+    +   ' aria-valuemin="0" aria-valuemax="'+t.max+'" aria-valuenow="'+t.cur+'"'
+    +   ' aria-valuetext="'+esc(fmtNum(t.cur)+' / '+t.max+'구좌')+'">'
+    +   '<i data-role="ctFill" style="width:'+t.pct+'%"></i>' + ticks
     + '</div>'
-    + '<div class="ht-mile">'
-    +   '<div class="ht-ms ms7'+(v.done?' on':'')+'" data-role="ms7">'
-    +     '<span class="ms-ic" aria-hidden="true">🏨</span>'
-    +     '<b>'+HOTEL_GOAL+'구좌</b><span class="ms-lb">숙박권</span>'
-    +     '<span class="ms-st" data-role="ms7st">'+(v.done?'달성 ✓':fmtNum(v.left7)+'구좌 남음')+'</span>'
-    +   '</div>'
-    +   '<div class="ht-ms ms9'+(v.bonusDone?' on':'')+'" data-role="ms9">'
-    +     '<span class="ms-ic" aria-hidden="true">💰</span>'
-    +     '<b>'+HOTEL_BONUS_GOAL+'구좌</b><span class="ms-lb">숙박권+'+HOTEL_BONUS_PRIZE+'</span>'
-    +     '<span class="ms-st" data-role="ms9st">'+(v.bonusDone?'달성 ✓':fmtNum(v.left9)+'구좌 남음')+'</span>'
-    +   '</div>'
-    + '</div>'
-    + '<div class="ht-foot"><span class="ht-sub" data-role="htSub">'+esc(v.sub)+'</span>'
-    +   '<span class="ht-stages">All Star 1 · 🏨 '+HOTEL_GOAL+' · 💰 '+HOTEL_BONUS_GOAL+'</span></div>'
+    + '<div class="ct-mss">'+rows+'</div>'
     + '</div>';
 }
-
-function kwonHotelBanner(){
-  var v = kwonHotelView();
-  var desc = v.done
-    ? '개인 ' + KWON_HOTEL_GOAL + '구좌 · 하이어링 ' + KWON_HIRE_GOAL + '명 모두 채웠어요'
-    : 'All Star 다음 단계 · 개인 ' + KWON_HOTEL_GOAL + '구좌 + 하이어링 ' + KWON_HIRE_GOAL + '명을 채우면 달성';
-  return '<div class="hotel htl-'+(v.done?'on':'off')+' kwh" id="hotelStage">'
+function contestBanner(ownerId){
+  var m = contestModel(ownerId);
+  if (!m.tracks.length) return '';
+  var note = CONTEST_NOTES[ownerId] || '';
+  return '<div class="hotel ctc'+(m.topDone ? ' ctc-on' : '')+'" id="contestStage" data-passed="'+m.passed+'">'
     + '<div class="ht-h">'
-    +   '<span class="ht-ic" aria-hidden="true">🏨</span>'
-    +   '<b class="ht-t">숙박권</b>'
-    +   '<span class="ht-num" data-role="htNum">'+fmtNum(v.cur)+' / '+KWON_HOTEL_GOAL+'구좌</span>'
+    +   '<span class="ht-ic" aria-hidden="true">🏆</span>'
+    +   '<b class="ht-t">'+esc(CONTEST_HEAD)+'</b>'
+    +   '<span class="ht-num" data-role="ctNum">'+esc(m.headNum)+'</span>'
     + '</div>'
-    + '<p class="ht-d">'+esc(desc)+'</p>'
-    + '<div class="kwh-conds">'
-    +   '<div class="kwh-cond'+(v.gDone?' on':'')+'" data-role="kwhOwn">'
-    +     '<span class="kwh-lb">👤 개인 구좌</span>'
-    +     '<span class="kwh-ctl">'
-    +       '<button class="kwh-st" data-act="kwonGujwaStep" data-d="-1" aria-label="개인 구좌 1 빼기">−</button>'
-    +       '<button class="kwh-n" data-act="kwonGujwaEdit" aria-label="개인 구좌 직접 고치기 (지금 '+fmtNum(v.cur)+'구좌)">'+fmtNum(v.cur)+'</button>'
-    +       '<button class="kwh-st" data-act="kwonGujwaStep" data-d="1" aria-label="개인 구좌 1 더하기">＋</button>'
-    +     '</span>'
-    +     '<span class="kwh-hit" data-role="kwhOwnHit">/ '+KWON_HOTEL_GOAL+'</span>'
-    +   '</div>'
-    +   '<div class="kwh-cond kwh-cond-hire'+(v.hDone?' on':'')+'" data-role="kwhHire">'
-    +     '<span class="kwh-lb">🤝 하이어링</span>'
-    +     '<b class="kwh-val" data-role="kwhHireVal"'+(v.hDone?' ✓':'')+'>'+fmtNum(v.hire)+' / '+KWON_HIRE_GOAL+'명'+(v.hDone?' ✓':'')+'</b>'
-    +   '</div>'
-    + '</div>'
-    + '<div class="ht-track" role="progressbar" aria-label="숙박권 진행" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+v.pct+'">'
-    +   '<i data-role="htFill" style="width:'+v.pct+'%"></i>'
-    + '</div>'
-    + '<div class="ht-foot"><span class="ht-sub" data-role="htSub">'+esc(v.sub)+'</span>'
-    +   '<span class="ht-stages">👤 '+KWON_HOTEL_GOAL+' + 🤝 '+KWON_HIRE_GOAL+'</span></div>'
+    + m.tracks.map(function(t){ return contestTrackHtml(t, m.tracks.length > 1); }).join('')
+    + (note ? '<p class="ct-note">'+esc(note)+'</p>' : '')
+    + '<div class="ht-foot"><span class="ht-sub" data-role="ctSub">'+esc(m.sub)+'</span>'
+    +   '<span class="ht-stages">'+m.passed+' / '+m.total+' 단계 · 12월</span></div>'
     + '</div>';
 }
 
@@ -2106,12 +2154,11 @@ function statTabsHtml(who){
   return ['ima','kwon','soyeon'].map(function(id){
     var m = ownerById(id);
     var a = allStarOf(id);
-    var hv = id === HOTEL_OWNER ? hotelView() : (id === KWON_OWNER ? kwonHotelView() : null);
+    var cm = contestModel(id);
     var cnt = a.total ? (a.on ? starIcon() : a.done+'/'+a.total) : '';
-    /* 숙박권을 달성했으면 탭에는 🏨 만 — 좁은 화면에서 이름이 잘리지 않게
-       9구좌(숙박권+10만원)까지 쳄었으면 같은 🏨 를 금장으로 바꿔 표시한다 */
-    var badge = (hv && hv.done)
-      ? '<b class="who-cnt hotel'+(hv.bonusDone?' bonus':'')+'" title="'+(hv.bonusDone?'숙박권+'+HOTEL_BONUS_PRIZE+' 달성':'숙박권 달성')+'">🏨</b>'
+    /* 12월 컨테스트 마지막 단계까지 왔으면 탭에는 🏆 — 좁은 화면에서 이름이 잘리지 않게 */
+    var badge = cm.topDone
+      ? '<b class="who-cnt ctc" title="'+esc(CONTEST_HEAD+' 마지막 단계 달성')+'">🏆</b>'
       : (cnt ? '<b class="who-cnt'+(a.on?' on':'')+'">'+cnt+'</b>' : '');
     return '<button class="who'+(who===id?' on':'')+'" data-act="filter" data-kind="stat" data-owner="'+id+'">'
       + '<span class="who-av" style="background:'+m.color+'">'+m.emoji+'</span>'
@@ -2124,29 +2171,28 @@ function statTabsHtml(who){
 function statSummaryHtml(who){
   var me = ownerById(who);
   var mine = allStarOf(who);
-  var hv = who === HOTEL_OWNER ? hotelView() : (who === KWON_OWNER ? kwonHotelView() : null);
+  var cm = contestModel(who);
   var badges = '';
   if (mine.on) badges += '<span class="tk gold">'+starIcon()+'All Star</span>';
-  if (hv && hv.done) {
-    badges += hv.bonusDone
-      ? '<span class="tk hotel tk-b2">🏨💰 숙박권+'+HOTEL_BONUS_PRIZE+' 달성</span>'
-      : '<span class="tk hotel">🏨 숙박권 달성</span>';
+  if (cm.passed > 0) {
+    badges += '<span class="tk ctc'+(cm.topDone ? ' all' : '')+'">🏆 '
+      + (cm.topDone ? '12월 완주' : cm.passed + '/' + cm.total + ' 단계') + '</span>';
   }
-  /* All Star 조건바와 숙박권 진행 바는 한 장의 카드로 묶는다.
-     판 색은 네 가지 조합(미달성 / All Star만 / 숙박권만 / 둘 다)에 맞춰 달라진다. */
+  /* All Star 조건바와 12월 컨테스트 카드는 한 장으로 묶는다.
+     판 색은 네 가지 조합(미달성 / All Star만 / 컨테스트 완주만 / 둘 다)에 맞춰 달라진다. */
   var asHtml = allStarBanner(who);
-  var htHtml = hotelBanner(who);
+  var ctHtml = contestBanner(who);
   var stage;
-  if (asHtml && htHtml) {
-    var scCls = 'starcard' + (mine.on ? ' sc-as' : '') + (hv.done ? ' sc-ht' : '') + (hv.bonusDone ? ' sc-b2' : '');
-    var scState = (mine.on && hv.done) ? 'both' : (mine.on ? 'as' : (hv.done ? 'hotel' : 'none'));
+  if (asHtml && ctHtml) {
+    var scCls = 'starcard' + (mine.on ? ' sc-as' : '') + (cm.topDone ? ' sc-ct' : '');
+    var scState = (mine.on && cm.topDone) ? 'both' : (mine.on ? 'as' : (cm.topDone ? 'ct' : 'none'));
     stage = '<div class="'+scCls+'" id="starCard" data-state="'+scState+'">'
       + asHtml
       + '<div class="sc-div" role="separator" aria-hidden="true"></div>'
-      + htHtml
+      + ctHtml
       + '</div>';
   } else {
-    stage = asHtml + htHtml;
+    stage = asHtml + ctHtml;
   }
   return '<div class="st-who">'
     + '<span class="av" style="background:'+me.color+'">'+me.emoji+'</span>'
@@ -2565,6 +2611,66 @@ function deadlineCard(){
     + '</div>';
 }
 
+/* 12월 본사·본부 컨테스트 전체 체크리스트 — 업무·마감 탭에서 접어서 본다.
+   공개 저장소에 올라가는 파일이라 이름 대신 대상·직급과 '도전' 표시만 둔다. */
+var CONTEST_CHECKLIST = [
+  { name:'본사', rows:[
+    { t:'북큐레이터 시상금 챌린지', who:'북큐레이터', cond:'1차 개인 3 · 2차 개인 5 · 3차 개인 9/12구좌',
+      when:'1차 12/4 · 2차 12/11 · 3차 12/30', prize:'5만+럭키복권 · 10만+럭키복권 · 15만/25만', me:true },
+    { t:'지도팀장 시상금 챌린지', who:'지도팀장', cond:'1차 개인 3 · 2차 팀 10 · 3차 팀 25/35구좌',
+      when:'1차 12/4 · 2차 12/11 · 3차 12/30', prize:'5만+럭키복권 · 10만+럭키복권 · 15만/25만' },
+    { t:'송년 회식비', who:'(수석)지역국장', cond:'C라인 40 · B라인 60 · A라인 80구좌 (신상품 15건/10건)',
+      when:'12월 한 달', prize:'C 30·20만 · B 50·40만 · A 80·70만원' },
+    { t:'목표달성 시상금', who:'지역본부', cond:'한걸음 먼저 통합 교과 목표 달성 (경북 204건 · 지평 16건)',
+      when:'12월 한 달', prize:'A 100% 지역국수×5만 · B 90% ×4만 · C 90% 미만 ×2만' },
+    { t:'본부 맞짱 매치', who:'지역본부', cond:'라운드·주차별 목표달성률 기준 경쟁',
+      when:'1R 12/4 · 2R 12/11 · 3R 12/18 · 4R 12/28', prize:'30 · 40 · 40 · 60만원 (총 170만원)' }
+  ] },
+  { name:'본부', rows:[
+    { t:'12월 경북 IB 컨테스트 1', who:'판매직급', cond:'개인 1구좌 달성',
+      when:'12/4', prize:'크리스마스 케익', me:true },
+    { t:'12월 경북 IB 컨테스트 2', who:'판매직급', cond:'북큐레이터 4구좌 · 지도팀장 팀 7구좌(개인 1구좌 필수)',
+      when:'12/11', prize:'신세계 상품권 3만 · 5만원', me:true },
+    { t:'12월 경북 IB 컨테스트 3', who:'지역국', cond:'신상품 10세트 판매',
+      when:'12/11', prize:'크리스마스 케익', me:true },
+    { t:'12월 경북 업무등록 컨테스트', who:'업무등록자', cond:'업무등록 또는 재업무등록 (선착순 20명)',
+      when:'12/11', prize:'바베 3종 세트(화장품)' },
+    { t:'일목표 달성 컨테스트', who:'지역국', cond:'일 목표 달성 횟수',
+      when:'12/11', prize:'3회 귤 한박스 · 6회 배민 5만 · ALL 신세계 10만' },
+    { t:'주차별 우수지역국 컨테스트 (1/2차)', who:'지역국', cond:'12월 1·2주 우수지역국 (지역국 5구좌 이상 필수)',
+      when:'1차 12/4 · 2차 12/11', prize:'본부장님 런치 미팅' },
+    { t:'정기시상 1 (경북 직급별 우수상)', who:'직급별', cond:'북큐레이터 개인 8 · 지도팀장 팀 15 · 지역국 35구좌',
+      when:'12월 한 달', prize:'상장 + 시상금 5만', me:true },
+    { t:'정기시상 2 (북큐레이터 ALL-STAR)', who:'북큐레이터', cond:'출근 10일 · QR소스 10건 · 진단 10건 · 활동인원 전환',
+      when:'12월 한 달 (소스/진단 12/24 마감)', prize:'상장 + 시상금 5만', me:true },
+    { t:'정기시상 3 (지도팀장 ALL-STAR)', who:'지도팀장', cond:'팀 15구좌 · 활동인원 5명 · 업무등록 2명 · 팀 진단 20건',
+      when:'12월 한 달 (업무등록/진단 12/24 마감)', prize:'상장 + 시상금 5만' },
+    { t:'정기시상 4 (지역국장 ALL-STAR)', who:'지역국', cond:'지역국 35구좌 · 활동인원 10명 · 하이어링 3명 · 독서케어 90%',
+      when:'12월 한 달 (독서케어 12/24 마감)', prize:'상장 + 시상금 5만' }
+  ] }
+];
+function contestChecklistCard(){
+  var total = 0;
+  var groups = CONTEST_CHECKLIST.map(function(g){
+    total += g.rows.length;
+    return '<div class="cc-grp"><div class="cc-grp-h">'+esc(g.name)+' <small>'+g.rows.length+'건</small></div>'
+      + g.rows.map(function(r){
+          return '<div class="cc-row'+(r.me ? ' me' : '')+'">'
+            + '<div class="cc-b"><b>'+esc(r.t)+'</b>'+(r.me ? '<span class="cc-me">✋ 도전</span>' : '')+'</div>'
+            + '<p class="cc-cond">'+esc(r.who)+' · '+esc(r.cond)+'</p>'
+            + '<p class="cc-meta"><span>📅 '+esc(r.when)+'</span><span>🎁 '+esc(r.prize)+'</span></p>'
+            + '</div>';
+        }).join('')
+      + '</div>';
+  }).join('');
+  return '<div class="card">'
+    + '<details class="cc" id="contestChecklist">'
+    + '<summary class="cc-sum">🏆 12월 본사·본부 컨테스트 체크리스트<small> · '+total+'건 · 접어 두었어요</small></summary>'
+    + '<p class="hint-mini">직급별·마감일별로 정리했어요. <b>✋ 도전</b> 표시가 내가 도전하는 항목이에요.</p>'
+    + groups
+    + '</details></div>';
+}
+
 function renderWork(){
   var notices = state.notices.slice().sort(function(a,b){ return (b.pinned?1:0)-(a.pinned?1:0); });
   var pinned = notices.filter(function(n){ return n.pinned; });
@@ -2572,6 +2678,7 @@ function renderWork(){
 
   var html = pinned.map(noticeCard).join('');
   html += deadlineCard();
+  html += contestChecklistCard();
   html += '<div class="card">'
     + '<div class="card-h"><div><h2>📢 공지사항</h2>'
     +   '<p class="sub">지역국 식구들과 공유할 내용</p></div>'
@@ -2909,7 +3016,7 @@ function openKwonGujwaForm(){
   modalCtx = { type:'kwgujwa' };
   openModal(
       '<h3>👤 '+esc(ownerById(KWON_OWNER).name)+' 개인 구좌</h3>'
-    + '<p class="hint-mini">숙박권은 <b>개인 '+KWON_HOTEL_GOAL+'구좌 + 하이어링 '+KWON_HIRE_GOAL+'명</b>을 모두 채워야 달성입니다. 팀 구좌(팀원 실적)와는 따로 저장되고, 구좌 실적에서는 <b>개인 + 팀 합계</b>로 함께 보여요. <b>0.5 · 1.2</b> 처럼 소수점도 그대로 적을 수 있어요.</p>'
+    + '<p class="hint-mini">12월 개인 구좌는 <b>경북 IB1·IB2(1구좌)</b>, <b>본사 1차(3구좌 · 5만원+럭키복권)</b> 단계에 쓰여요. 팀 구좌(팀원 실적)와는 따로 저장되고, 구좌 실적에서는 <b>개인 + 팀 합계</b>로 함께 보여요. <b>0.5 · 1.2</b> 처럼 소수점도 그대로 적을 수 있어요.</p>'
     + '<label class="fld"><span>지금 개인 구좌</span>'
     +   '<input id="kwGujwa" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" value="'+fmtNum(g)+'" placeholder="예) 1.5"></label>'
     + '<p class="hint-mini">숫자 키패드에 소수점이 안 보이면 점(.)을 직접 눌러 적으면 돼요.</p>'
@@ -2933,7 +3040,7 @@ function openKwonGujwaStatForm(){
     +   '<label class="fld"><span>👥 팀 실적</span>'
     +     '<input id="kgTeam" type="text" inputmode="decimal" autocomplete="off" value="'+fmtNum(team)+'" placeholder="예) 3"></label>'
     + '</div>'
-    + '<p class="hint-mini" id="kgHint">합계 <b id="kgSum">'+fmtNum(roundQty(own + team))+'</b>구좌 · 목표 '+fmtNum(goal)+'구좌<br>개인 실적은 숙박권 개인 '+KWON_HOTEL_GOAL+'구좌 조건과 같은 수이고, 팀 실적은 팀원 구좌예요(본인 구좌는 빼고). 팀 실적이 바뀐 만큼 '+esc(ownerById('ima').name)+' 구좌에도 함께 더해져요.</p>'
+    + '<p class="hint-mini" id="kgHint">합계 <b id="kgSum">'+fmtNum(roundQty(own + team))+'</b>구좌 · 목표 '+fmtNum(goal)+'구좌<br>개인 실적은 12월 개인 구좌(1·3구좌 단계)와 같은 수이고, 팀 실적은 팀원 구좌예요(본인 구좌는 빼고). 팀 실적이 바뀐 만큼 '+esc(ownerById('ima').name)+' 구좌에도 함께 더해져요.</p>'
     + '<div class="modal-actions"><button class="btn ghost" data-act="closeModal">취소</button>'
     +   '<button class="btn" data-act="kwonGujwaStatSave">저장</button></div>'
   );
@@ -2966,7 +3073,7 @@ function openStatForm(ownerId, item){
     +   '<label class="fld'+(isRatio?'':' hidden')+'" id="statTotalWrap"><span>총 케어 인원</span><input id="statTotal" type="number" inputmode="numeric" min="0" max="999" step="1" value="'+(statTotal(d) || '')+'" placeholder="예) 20"></label>'
     +   '<label class="fld"><span id="statCurLbl">'+((isRatio || isKg) ? (isRatio ? '완료 인원' : '팀 실적(팀원)') : '현재')+'</span><input id="statCur" type="number" '+(isRatio?'inputmode="numeric" step="1"':'inputmode="decimal" step="any"')+' min="0" max="999" value="'+fmtNum(Number(d.cur)||0)+'"></label>'
     + '</div>'
-    + (isKg ? '<p class="hint-mini">👤 <b>개인 구좌</b>는 숙박권 카드나 구좌 실적의 숫자(개인 + 팀)에서 고쳐 주세요. 여기서는 목표와 팀 실적(팀원 구좌)만 바꿉니다.</p>' : '')
+    + (isKg ? '<p class="hint-mini">👤 <b>개인 구좌</b>는 12월 컨테스트 카드나 구좌 실적의 숫자(개인 + 팀)에서 고쳐 주세요. 여기서는 목표와 팀 실적(팀원 구좌)만 바꿉니다.</p>' : '')
     + '<p class="hint-mini'+(isRatio?'':' hidden')+'" id="statRatioHint">총 케어 인원을 넣으면 (완료 인원 ÷ 총 인원) 달성률과 90% 목표를 자동으로 계산해요. 총 인원은 매달 초에 새 숫자로 고쳐 주세요.</p>'
     + '<div class="fld-2">'
     +   '<label class="fld"><span>단위</span><input id="statUnit" type="text" maxlength="4" value="'+esc(d.unit||'')+'" placeholder="건 · 회 · 명"></label>'
@@ -3004,7 +3111,7 @@ function openNoticeForm(n){
     + '<label class="fld"><span>구분</span>'
     +   '<input id="ntTag" type="text" maxlength="10" value="'+esc(d.tag||'안내')+'" placeholder="본부 · 목표 · 교육 · 안내"></label>'
     + '<label class="fld"><span>제목</span>'
-    +   '<input id="ntTitle" type="text" maxlength="50" value="'+esc(d.title||'')+'" placeholder="예) 11월 4주차 공지"></label>'
+    +   '<input id="ntTitle" type="text" maxlength="50" value="'+esc(d.title||'')+'" placeholder="예) 12월 1주차 공지"></label>'
     + '<label class="fld"><span>한 줄 요약 (선택)</span>'
     +   '<input id="ntMeta" type="text" maxlength="60" value="'+esc(d.meta||'')+'" placeholder="예) 11/19(목) 10:30~12:00 · 대구중부"></label>'
     + '<label class="fld"><span>내용</span>'
@@ -3606,12 +3713,12 @@ document.addEventListener('click', function(e){
     }
 
     case 'kwonGujwaStep': {
-      var kwWas = kwonHotelReached();
+      var kwSnap = contestSnap(KWON_OWNER);
       var kwD = Number(t.getAttribute('data-d')) || 0;
       state.kwonOwnGujwa = roundQty(kwonOwnGujwa() + kwD);
       save(); renderAll();
       if (kwD > 0) floatUp(e.clientX, e.clientY, '+' + fmtNum(kwD));
-      kwonHotelCelebrateIfNew(kwWas);
+      contestCelebrateIfNew(KWON_OWNER, kwSnap);
       break;
     }
 
@@ -3627,11 +3734,11 @@ document.addEventListener('click', function(e){
       if (!modalCtx || modalCtx.type !== 'kwgujwa') return;
       var kwVal = parseDecimal(el('kwGujwa').value);
       if (isNaN(kwVal)) { toast('개인 구좌 숫자를 적어 주세요 (예: 1.5)'); return; }
-      var kwBefore = kwonHotelReached();
+      var kwSnap = contestSnap(KWON_OWNER);
       var kwAllWas = allStarOf(KWON_OWNER).on;
       state.kwonOwnGujwa = kwVal;
       save(); closeModal(); renderAll();
-      if (!kwonHotelCelebrateIfNew(kwBefore)) {
+      if (!contestCelebrateIfNew(KWON_OWNER, kwSnap)) {
         if (!kwAllWas && allStarOf(KWON_OWNER).on) {
           celebrate('🌟', ownerById(KWON_OWNER).short+' All Star 달성!', '모든 실적 항목이 목표 이상이에요');
           chime();
@@ -3649,7 +3756,7 @@ document.addEventListener('click', function(e){
       if (isNaN(kgOwn) || isNaN(kgTeam)) { toast('개인·팀 구좌 숫자를 적어 주세요 (예: 1.5)'); return; }
       var kgItem = kwonTeamGujwaItem();
       if (!kgItem) { toast(ownerById(KWON_OWNER).short+' 팀 구좌 항목을 찾지 못했어요'); return; }
-      var kgHotelWas = kwonHotelReached();
+      var kgSnap = contestSnap(KWON_OWNER);
       var kgAllWas = allStarOf(KWON_OWNER).on;
       state.kwonOwnGujwa = kgOwn;
       var kgRes = setStatCur(KWON_OWNER, kgItem.id, kgTeam);
@@ -3658,9 +3765,7 @@ document.addEventListener('click', function(e){
         toast('구좌 실적을 개인 ' + fmtNum(kgOwn) + ' + 팀 ' + fmtNum(kgTeam) + ' = ' + fmtNum(kwonGujwaTotal()) + '구좌로 바꿨어요');
       }
       statLinkNotice(kgRes);
-      if (!kgHotelWas && kwonHotelReached()) {
-        kwonHotelCelebrateIfNew(false);
-      } else if (!kgAllWas && allStarOf(KWON_OWNER).on) {
+      if (!contestCelebrateIfNew(KWON_OWNER, kgSnap) && !kgAllWas && allStarOf(KWON_OWNER).on) {
         celebrate('🌟', ownerById(KWON_OWNER).short+' All Star 달성!', '모든 실적 항목이 목표 이상이에요');
         chime();
       }
@@ -3676,9 +3781,7 @@ document.addEventListener('click', function(e){
       var stD = Number(t.getAttribute('data-d')) || 0;
       var wasAllStar = allStarOf(stOwner).on;
       var wasDone = statEffReached(stOwner, stItem);
-      var hotelWas = hotelReached();
-      var hotelBonusWas = hotelBonusReached();
-      var kwHotelWas = kwonHotelReached();
+      var ctSnap = contestSnap(stOwner);
       /* 소수 실적도 부동소수점 오차 없이 한 칸씩 (0.5 +1 = 1.5, 0.5 −1 = 0)
          바뀐 변동분은 구좌·진단 연동 규칙대로 위 담당자 실적에도 함께 더해진다 */
       var stRes = setStatCur(stOwner, stId, statCur(stItem) + stD);
@@ -3686,10 +3789,8 @@ document.addEventListener('click', function(e){
       save(); renderAll();
       if (stD > 0) floatUp(e.clientX, e.clientY, '+'+fmtNum(stD));
       var stCelebrated = false;
-      if (stOwner === KWON_OWNER && kwonHotelCelebrateIfNew(kwHotelWas)) {
-        stCelebrated = true;   /* 팀장 숙박권(개인 3구좌+하이어링 1명)을 처음 채운 순간 */
-      } else if (hotelCelebrateIfNew(hotelWas, hotelBonusWas)) {
-        stCelebrated = true;   /* 7구좌 숙박권을 처음 넘긴 순간 — All Star 축하와 겹치지 않게 */
+      if (contestCelebrateIfNew(stOwner, ctSnap)) {
+        stCelebrated = true;   /* 12월 컨테스트 단계(구좌)를 처음 넘긴 순간 */
       } else if (stD > 0 && !wasAllStar && allStarOf(stOwner).on) {
         celebrate('🌟', ownerById(stOwner).short+' All Star 달성!', '모든 실적 항목이 목표 이상이에요');
         chime(); stCelebrated = true;
@@ -3777,8 +3878,7 @@ document.addEventListener('click', function(e){
       var arr = state.stats[modalCtx.owner];
       var statWasEdit = !!modalCtx.id;
       var wasAllStar2 = allStarOf(modalCtx.owner).on;
-      var hotelWas2 = hotelReached();
-      var hotelBonusWas2 = hotelBonusReached();
+      var ctSnap2 = contestSnap(modalCtx.owner);
       var statOwnerId = modalCtx.owner;
       var saveLink = null, saveDelta = 0;
       if (modalCtx.id) {
@@ -3801,7 +3901,7 @@ document.addEventListener('click', function(e){
       if (!statLinkNotice({ delta: saveDelta, link: saveLink })) {
         toast(statWasEdit ? '실적 항목을 고쳤어요' : '실적 항목을 추가했어요');
       }
-      if (!hotelCelebrateIfNew(hotelWas2, hotelBonusWas2) && !wasAllStar2 && allStarOf(statOwnerId).on) {
+      if (!contestCelebrateIfNew(statOwnerId, ctSnap2) && !wasAllStar2 && allStarOf(statOwnerId).on) {
         celebrate('🌟', ownerById(statOwnerId).short+' All Star 달성!', '모든 실적 항목이 목표 이상이에요');
         chime();
       }
