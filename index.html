@@ -446,7 +446,7 @@ main.pager.dragging .page,main.pager.dragging .page *{user-select:none;-webkit-u
 .hotel .ht-ms.on .ms-ic{filter:none;opacity:1}
 .hotel .ht-ms.on b,.hotel .ht-ms.on .ms-st{color:#1F7A4F}
 .hotel .ht-ms.on .ms-lb{color:#3E7C5E}
-/* 9구좌(숙박권 + 10만원) 달성 — 금색 */
+/* 단계 줄 달성 — 금색 */
 .hotel .ht-ms.ms9.on{background:linear-gradient(90deg,rgba(255,247,226,.95),rgba(255,236,190,.95));box-shadow:inset 0 0 0 1.5px #EFC55F}
 .hotel .ht-ms.ms9.on b,.hotel .ht-ms.ms9.on .ms-lb,.hotel .ht-ms.ms9.on .ms-st{color:#8A6413}
 .hotel .ht-foot{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px}
@@ -3162,7 +3162,7 @@ function openSettings(){
     +   '<p>이번 달 All Star 달성 기한 · '+esc(mdLabel(allStarDue()))+' ('+dueDday(allStarDue())+')</p>'
     +   '<button class="btn ghost sm" data-act="allStarDue">날짜 바꾸기</button></div>'
     + '<div class="set-row"><b>🔄 월 실적 시작</b>'
-    +   '<p>이번 달 <b>'+esc(currentMonth())+'</b> 기록이에요. 달이 바뀌면 All Star 수치와 프로모션 구좌가 0에서 새로 시작하고, 지난달 숫자는 이 기기에 보관해요.</p>'
+    +   '<p>이번 달 <b>'+esc(currentMonth())+'</b> 기록이에요. 달이 바뀌면 All Star 수치와 12월 컨테스트 개인 구좌가 0에서 새로 시작하고, 지난달 숫자는 이 기기에 보관해요.</p>'
     +   '<button class="btn ghost sm" data-act="monthInfo">지난달 기록 보기</button></div>'
     + '<div class="set-row"><b>👥 담당자 이름</b>'
     +   '<p>지금은 ‘'+esc(ownerById('ima').name)+' · '+esc(ownerById('kwon').name)+' · '+esc(ownerById('soyeon').name)+'’로 보여요.</p>'
