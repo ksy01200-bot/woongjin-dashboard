@@ -918,10 +918,11 @@ html.locked .lock-screen{
 var STORAGE_KEY = 'woongjin12Dashboard.v1';
 var WEATHER_KEY = 'woongjin12Dashboard.weather.v1';
 var MONTH_SNAP_KEY = 'woongjin12Dashboard.monthSnapshot.v1';   /* 달이 바뀔 때 남기는 지난달 숫자 */
-/* 시드 7 = 12월 본사·본부 컨테스트 반영(All Star 기한 12/24 · 팀장 '업무등록' 이름),
+/* 시드 8 = 12월 심야에듀특강 2건(12/8·12/15)을 지역국 공통일정으로 추가,
+   시드 7 = 12월 본사·본부 컨테스트 반영(All Star 기한 12/24 · 팀장 '업무등록' 이름),
    시드 6 = 소스에서 개인정보(이름·고객·일정·실적) 시드를 걷어낸 버전.
-   저장된 기기의 기록은 그대로 두고 이름·기한만 12월 기준으로 옮긴다. */
-var SEED_VERSION = 7;
+   저장된 기기의 기록은 그대로 두고 이름·기한·공통일정만 새 기준으로 옮긴다. */
+var SEED_VERSION = 8;
 var REGION_NAME = '대구중부 12지역국';
 var MY_DEADLINE = '2026-12-24';
 var MY_ID = 'soyeon';
@@ -1036,10 +1037,21 @@ function byStart(a,b){
 /* ---------- 3. 시드 데이터 ----------
    개인정보 보호: 이 파일은 공개 저장소(GitHub Pages)에서 누구나 열 수 있다.
    그래서 실제 이름·고객·방문 일정·실적 같은 개인 기록은 기본값으로 넣지 않는다.
-   새로 여는 기기는 빈 상태로 시작하고, 각자 기기에서 직접 넣거나
-   설정(⚙️) > '데이터 가져오기'로 JSON 파일을 불러와 채운다.
-   (이미 쓰던 기기의 localStorage 기록은 그대로 남는다 — 시드가 비어도 지워지지 않는다.) */
-var SEED_SCHEDULES = [];
+   새로 여는 기기는 지역국 공통일정(아래 SEED_COMMON_SCHEDULES)만 있는 상태로 시작하고,
+   개인 일정·고객은 각자 기기에서 직접 넣거나 설정(⚙️) > '데이터 가져오기'로 채운다.
+   (이미 쓰던 기기의 localStorage 기록은 그대로 남는다 — 시드가 바뀌어도 지워지지 않는다.) */
+/* 지역국 공통일정 — 개인 이름·고객 정보가 없는 안내성 일정만 여기에 둔다.
+   새로 여는 기기는 이 목록으로 시작하고, 이미 쓰던 기기는 시드 8 로 올라올 때
+   아래(SEED_COMMON_SCHEDULES)의 일정을 한 번만 덧붙인다. */
+var SEED_COMMON_SCHEDULES = [
+  { id:'sc_dec08_simyae1', short:'심야1차', kind:'date', date:'2026-12-08', endDate:null,
+    start:'20:00', end:'', title:'12월 심야에듀특강 1차 - 단단문해력 (영유아)', owner:'common',
+    note:'12월 겨울방학 온라인 에듀특강 火通한밤 · 기질과 환경으로 준비하는 우리아이 단단문해력 (1차 영유아)' },
+  { id:'sc_dec15_simyae2', short:'심야2차', kind:'date', date:'2026-12-15', endDate:null,
+    start:'20:00', end:'', title:'12월 심야에듀특강 2차 - 단단문해력 (초등)', owner:'common',
+    note:'12월 겨울방학 온라인 에듀특강 火通한밤 · 기질과 환경으로 준비하는 우리아이 단단문해력 (2차 초등)' }
+];
+var SEED_SCHEDULES = SEED_COMMON_SCHEDULES;
 var SEED_DEADLINES = [];
 var SEED_NOTICES = [];
 var SEED_VISITS = [];
@@ -1307,6 +1319,17 @@ function normalize(src){
     if (!s.owner) s.owner = 'common';
     s.title = s.title || '새 일정';
   });
+  /* 시드 8: 12월 심야에듀특강 2건을 기존 기기에도 한 번만 덧붙인다.
+     같은 id 나 같은 날짜·제목의 일정이 이미 있으면 건너뛰고, 사용자가 지운 일정은
+     그 뒤(시드 8 저장 후)에는 되살리지 않는다. 기존 일정·실적·할 일은 건드리지 않는다. */
+  if ((Number(src.seedVersion) || 0) < 8) {
+    SEED_COMMON_SCHEDULES.forEach(function(seed){
+      var exists = out.schedules.some(function(x){
+        return x && (x.id === seed.id || (x.date === seed.date && normTitle(x.title) === normTitle(seed.title)));
+      });
+      if (!exists) out.schedules.push(JSON.parse(JSON.stringify(seed)));
+    });
+  }
   out.deadlines.forEach(function(x){
     if (!x.id) x.id = uid('dl');
     if (!x.owner) x.owner = 'common';
@@ -3252,7 +3275,12 @@ function exportJSON(){
 /* 이 기기에 이미 쌓인 기록이 있는지 (있으면 가져오기가 덮어쓰므로 먼저 물어본다) */
 function hasLocalRecords(){
   if (!state) return false;
-  var n = (state.schedules || []).length + (state.visits || []).length +
+  /* 기본으로 들어 있는 지역국 공통일정(심야에듀특강 등)은 '이 기기의 기록'이 아니므로
+     세지 않는다 — 새 기기에서 가져오기를 할 때 괜히 덮어쓰기 확인을 띄우지 않게. */
+  var seedIds = {};
+  SEED_SCHEDULES.forEach(function(s){ if (s && s.id) seedIds[s.id] = 1; });
+  var ownSched = (state.schedules || []).filter(function(s){ return !(s && seedIds[s.id]); }).length;
+  var n = ownSched + (state.visits || []).length +
           (state.tasks || []).length + (state.deadlines || []).length;
   var cur = 0;
   ['ima','kwon','soyeon'].forEach(function(k){
