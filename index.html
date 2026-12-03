@@ -1935,7 +1935,7 @@ function statLinkHintHtml(ownerId){
   var nmKwon = ownerById('kwon').short, nmIma = ownerById('ima').short, nmMe = ownerById('soyeon').short;
   if (ownerId === 'soyeon') msg = '🔗 <b>구좌</b>는 '+esc(nmKwon)+'·'+esc(nmIma)+' 구좌에, <b>진단</b>은 '+esc(nmKwon)+' 팀진단에 바뀐 만큼 자동으로 더해져요';
   else if (ownerId === 'kwon') msg = '🔗 <b>구좌</b>는 <b>개인 실적 + 팀 실적</b> 합계로 보여요 · 개인·팀 실적이 바뀌는 만큼 '+esc(nmIma)+' 구좌에도 함께 더해져요';
-  else if (ownerId === 'ima') msg = '🔗 구좌는 '+esc(nmMe)+'→'+esc(nmKwon)+'와 '+esc(nmKwon)+' 개인 구좌에서 올라온 변동분이 자동으로 더해져요 · 여기서 직접 고치면 이 카드만 바뀌어요';
+  else if (ownerId === 'ima') msg = '🔗 구좌는 '+esc(nmMe)+' 구좌·'+esc(nmKwon)+' 팀 구좌·'+esc(nmKwon)+' 개인 구좌에서 올라온 변동분이 자동으로 더해져요 · 여기서 직접 고치면 이 카드만 바뀌어요';
   return msg ? '<p class="st-link-hint">'+msg+'</p>' : '';
 }
 
