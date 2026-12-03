@@ -1768,8 +1768,9 @@ function statEffReached(ownerId, it){
   return statReached(it);
 }
 
-/* ---------- 5b. 구좌·진단 — 위 담당자 실적에 변동분(Δ)만 더하기 ----------
+/* ---------- 5b. 구좌·활동인원·진단 — 위 담당자 실적에 변동분(Δ)만 더하기 ----------
    구좌: 본인 → 팀장(팀 구좌) → 국장(월 구좌), 팀장 개인 구좌 → 국장(월 구좌)
+   활동인원: 팀장 → 국장
    진단: 본인 → 팀장(팀 진단)
    이미 저장돼 있던 숫자는 다시 계산하지 않는다. 앞으로 ＋/− 나 직접 입력으로
    바뀔 때의 변동분(Δ)만 위 담당자 실적에 같은 만큼 더한다(소수 둘째 자리, 0 이상). */
@@ -1778,6 +1779,10 @@ var STAT_CHAIN = [
     { owner:'soyeon', id:'st_so_gujwa',   label:'구좌' },
     { owner:'kwon',   id:'st_kwon_gujwa', label:'팀 구좌' },
     { owner:'ima',    id:'st_ima_gujwa',  label:'월 구좌' }
+  ] },
+  { key:'people', label:'활동인원', slots:[
+    { owner:'kwon', id:'st_kwon_people', label:'활동인원' },
+    { owner:'ima',  id:'st_ima_people',  label:'활동인원' }
   ] },
   { key:'diag', label:'팀 진단', slots:[
     { owner:'soyeon', id:'st_diag',      label:'진단' },
@@ -1934,8 +1939,8 @@ function statLinkHintHtml(ownerId){
   var msg = '';
   var nmKwon = ownerById('kwon').short, nmIma = ownerById('ima').short, nmMe = ownerById('soyeon').short;
   if (ownerId === 'soyeon') msg = '🔗 <b>구좌</b>는 '+esc(nmKwon)+'·'+esc(nmIma)+' 구좌에, <b>진단</b>은 '+esc(nmKwon)+' 팀진단에 바뀐 만큼 자동으로 더해져요';
-  else if (ownerId === 'kwon') msg = '🔗 <b>구좌</b>는 <b>개인 실적 + 팀 실적</b> 합계로 보여요 · 개인·팀 실적이 바뀌는 만큼 '+esc(nmIma)+' 구좌에도 함께 더해져요';
-  else if (ownerId === 'ima') msg = '🔗 구좌는 '+esc(nmMe)+' 구좌·'+esc(nmKwon)+' 팀 구좌·'+esc(nmKwon)+' 개인 구좌에서 올라온 변동분이 자동으로 더해져요 · 여기서 직접 고치면 이 카드만 바뀌어요';
+  else if (ownerId === 'kwon') msg = '🔗 <b>구좌</b>는 <b>개인 실적 + 팀 실적</b> 합계로 보여요 · 개인·팀 실적이 바뀌는 만큼 '+esc(nmIma)+' 구좌에도 함께 더해져요 · <b>활동인원</b>도 바뀌는 만큼 '+esc(nmIma)+' 활동인원에 함께 더해져요';
+  else if (ownerId === 'ima') msg = '🔗 구좌는 '+esc(nmMe)+' 구좌·'+esc(nmKwon)+' 팀 구좌·'+esc(nmKwon)+' 개인 구좌에서 올라온 변동분이 자동으로 더해져요 · 활동인원은 '+esc(nmKwon)+' 활동인원에서 올라온 변동분이 함께 더해져요 · 여기서 직접 고치면 이 카드만 바뀌어요';
   return msg ? '<p class="st-link-hint">'+msg+'</p>' : '';
 }
 
