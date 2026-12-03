@@ -1095,8 +1095,8 @@ var RATIO_GOAL = 90;   /* 비율형 항목(독서케어)의 목표 % */
 var ALLSTAR_DUE_DEFAULT = '2026-12-24';   /* 이번 달 All Star 달성 기한 (매달 바꿀 수 있음) */
 /* 12월 본사·본부 컨테스트 — 숫자는 이미 있는 실적 칸을 그대로 본다.
    · 본인 구좌       → st_so_gujwa
-   · 팀장 개인 구좌  → state.kwonOwnGujwa (All Star 항목과 별개로 세는 수)
-   · 팀장 팀 구좌    → st_kwon_gujwa
+   · 팀장 개인 구좌  → state.kwonOwnGujwa (All Star 항목과 별개로 세는 수 · 바뀐 만큼 국장 월 구좌에 연동)
+   · 팀장 팀 구좌    → st_kwon_gujwa (바뀐 만큼 국장 월 구좌에 연동)
    · 국장 지역국 구좌 → st_ima_gujwa
    저장하는 값을 새로 늘리지 않고(이미 입력해 둔 실적이 그대로 살아 있게),
    구좌 수에 따라 어느 시상 단계까지 왔는지만 계산한다. */
@@ -1769,7 +1769,7 @@ function statEffReached(ownerId, it){
 }
 
 /* ---------- 5b. 구좌·진단 — 위 담당자 실적에 변동분(Δ)만 더하기 ----------
-   구좌: 본인 → 팀장(팀 구좌) → 국장(월 구좌)
+   구좌: 본인 → 팀장(팀 구좌) → 국장(월 구좌), 팀장 개인 구좌 → 국장(월 구좌)
    진단: 본인 → 팀장(팀 진단)
    이미 저장돼 있던 숫자는 다시 계산하지 않는다. 앞으로 ＋/− 나 직접 입력으로
    바뀔 때의 변동분(Δ)만 위 담당자 실적에 같은 만큼 더한다(소수 둘째 자리, 0 이상). */
@@ -1861,6 +1861,39 @@ function addStatDelta(ownerId, itemId, delta){
     fromLabel: (src ? src.label : lk.chain.label), applied: applied
   };
 }
+/* 팀장 개인 구좌(state.kwonOwnGujwa) 변동분은 팀 구좌(팀원 실적 칸)를 건드리지 않고
+   국장 월 구좌(st_ima_gujwa)에만 더한다. STAT_CHAIN 의 구좌 줄은 팀 구좌용이라 따로 둔다. */
+function addImaGujwaDelta(delta){
+  delta = roundDelta(delta);
+  if (!delta) return null;
+  var it = resolveStatSlot('ima', { owner:'ima', id:'st_ima_gujwa', label:'월 구좌' });
+  if (!it) return null;
+  var before = statCur(it);
+  var starBefore = allStarOf('ima').on;
+  var next = statIsRatio(it) ? clampPeople(before + delta) : roundQty(before + delta);
+  if (next === before) return null;
+  it.cur = next;
+  return {
+    chain: { key:'kwonOwn', label:'월 구좌', slots: [] },
+    delta: delta,
+    fromOwner: KWON_OWNER, fromShort: ownerById(KWON_OWNER).short, fromLabel:'개인 구좌',
+    applied: [{
+      owner:'ima', short: ownerById('ima').short, label: it.label,
+      before: before, after: next, delta: roundDelta(next - before),
+      starBefore: starBefore, starNow: allStarOf('ima').on
+    }]
+  };
+}
+/* 팀장 개인 구좌를 바꾸는 유일한 통로 — 바뀐 변동분(Δ)을 국장 월 구좌에도 함께 더한다.
+   이미 저장돼 있던 숫자는 다시 계산하지 않고, 앞으로 바뀌는 만큼만 반영한다. */
+function setKwonOwnGujwa(value){
+  var before = kwonOwnGujwa();
+  var next = roundQty(value);
+  if (next === before) return { before:before, after:before, delta:0, link:null };
+  state.kwonOwnGujwa = next;
+  var delta = roundDelta(next - before);
+  return { before:before, after:next, delta:delta, link: addImaGujwaDelta(delta) };
+}
 /* 실적 현재값을 바꾸는 유일한 통로 — 바뀐 변동분을 위 담당자에도 함께 더한다 */
 function setStatCur(ownerId, itemId, value){
   var items = statsOf(ownerId), it = null;
@@ -1873,15 +1906,20 @@ function setStatCur(ownerId, itemId, value){
   var delta = roundDelta(next - before);
   return { item:it, before:before, after:next, delta:delta, link:addStatDelta(ownerId, itemId, delta) };
 }
-/* 연동해서 함께 바뀌었을 때 짧게 알려 준다 */
-function statLinkNotice(res){
-  if (!res || !res.link) return false;
-  var lk = res.link;
-  var names = lk.applied.map(function(a){ return a.short; }).join('·');
-  toast('🔗 ' + lk.fromShort + ' ' + lk.fromLabel + ' '
-    + (lk.delta > 0 ? '+' : '−') + fmtNum(Math.abs(lk.delta))
-    + ' → ' + names + ' ' + lk.chain.label + '에도 함께 반영했어요');
+/* 연동해서 함께 바뀌었을 때 짧게 알려 준다 — 한 번에 두 칸이 바뀌면 한 줄로 합쳐 보여 준다 */
+function statLinkNoticeList(list){
+  var use = (list || []).filter(function(lk){ return !!(lk && lk.applied && lk.applied.length); });
+  if (!use.length) return false;
+  var names = use[0].applied.map(function(a){ return a.short; }).join('·');
+  var parts = use.map(function(lk){
+    return lk.fromShort + ' ' + lk.fromLabel + ' '
+      + (lk.delta > 0 ? '+' : '−') + fmtNum(Math.abs(lk.delta));
+  });
+  toast('🔗 ' + parts.join(' · ') + ' → ' + names + ' ' + use[0].chain.label + '에도 함께 반영했어요');
   return true;
+}
+function statLinkNotice(res){
+  return statLinkNoticeList([res && res.link]);
 }
 /* 실적 행 이름 옆의 작은 연동 배지 */
 function statLinkBadge(ownerId, itemId){
@@ -1896,8 +1934,8 @@ function statLinkHintHtml(ownerId){
   var msg = '';
   var nmKwon = ownerById('kwon').short, nmIma = ownerById('ima').short, nmMe = ownerById('soyeon').short;
   if (ownerId === 'soyeon') msg = '🔗 <b>구좌</b>는 '+esc(nmKwon)+'·'+esc(nmIma)+' 구좌에, <b>진단</b>은 '+esc(nmKwon)+' 팀진단에 바뀐 만큼 자동으로 더해져요';
-  else if (ownerId === 'kwon') msg = '🔗 <b>구좌</b>는 <b>개인 실적 + 팀 실적</b> 합계로 보여요 · 팀 실적이 바뀌는 만큼 '+esc(nmIma)+' 구좌에도 함께 더해져요';
-  else if (ownerId === 'ima') msg = '🔗 구좌는 '+esc(nmMe)+'→'+esc(nmKwon)+'에서 올라온 변동분이 자동으로 더해져요 · 여기서 직접 고치면 이 카드만 바뀌어요';
+  else if (ownerId === 'kwon') msg = '🔗 <b>구좌</b>는 <b>개인 실적 + 팀 실적</b> 합계로 보여요 · 개인·팀 실적이 바뀌는 만큼 '+esc(nmIma)+' 구좌에도 함께 더해져요';
+  else if (ownerId === 'ima') msg = '🔗 구좌는 '+esc(nmMe)+'→'+esc(nmKwon)+'와 '+esc(nmKwon)+' 개인 구좌에서 올라온 변동분이 자동으로 더해져요 · 여기서 직접 고치면 이 카드만 바뀌어요';
   return msg ? '<p class="st-link-hint">'+msg+'</p>' : '';
 }
 
@@ -3078,7 +3116,7 @@ function openKwonGujwaForm(){
   modalCtx = { type:'kwgujwa' };
   openModal(
       '<h3>👤 '+esc(ownerById(KWON_OWNER).name)+' 개인 구좌</h3>'
-    + '<p class="hint-mini">12월 개인 구좌는 <b>경북 IB1·IB2(1구좌)</b>, <b>본사 1차(3구좌 · 5만원+럭키복권)</b> 단계에 쓰여요. 팀 구좌(팀원 실적)와는 따로 저장되고, 구좌 실적에서는 <b>개인 + 팀 합계</b>로 함께 보여요. <b>0.5 · 1.2</b> 처럼 소수점도 그대로 적을 수 있어요.</p>'
+    + '<p class="hint-mini">12월 개인 구좌는 <b>경북 IB1·IB2(1구좌)</b>, <b>본사 1차(3구좌 · 5만원+럭키복권)</b> 단계에 쓰여요. 팀 구좌(팀원 실적)와는 따로 저장되고, 구좌 실적에서는 <b>개인 + 팀 합계</b>로 함께 보여요. 여기서 바뀐 만큼 '+esc(ownerById('ima').name)+' 월 구좌에도 함께 더해져요. <b>0.5 · 1.2</b> 처럼 소수점도 그대로 적을 수 있어요.</p>'
     + '<label class="fld"><span>지금 개인 구좌</span>'
     +   '<input id="kwGujwa" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" value="'+fmtNum(g)+'" placeholder="예) 1.5"></label>'
     + '<p class="hint-mini">숫자 키패드에 소수점이 안 보이면 점(.)을 직접 눌러 적으면 돼요.</p>'
@@ -3102,7 +3140,7 @@ function openKwonGujwaStatForm(){
     +   '<label class="fld"><span>👥 팀 실적</span>'
     +     '<input id="kgTeam" type="text" inputmode="decimal" autocomplete="off" value="'+fmtNum(team)+'" placeholder="예) 3"></label>'
     + '</div>'
-    + '<p class="hint-mini" id="kgHint">합계 <b id="kgSum">'+fmtNum(roundQty(own + team))+'</b>구좌 · 목표 '+fmtNum(goal)+'구좌<br>개인 실적은 12월 개인 구좌(1·3구좌 단계)와 같은 수이고, 팀 실적은 팀원 구좌예요(본인 구좌는 빼고). 팀 실적이 바뀐 만큼 '+esc(ownerById('ima').name)+' 구좌에도 함께 더해져요.</p>'
+    + '<p class="hint-mini" id="kgHint">합계 <b id="kgSum">'+fmtNum(roundQty(own + team))+'</b>구좌 · 목표 '+fmtNum(goal)+'구좌<br>개인 실적은 12월 개인 구좌(1·3구좌 단계)와 같은 수이고, 팀 실적은 팀원 구좌예요(본인 구좌는 빼고). 바뀐 만큼(개인·팀 각각) '+esc(ownerById('ima').name)+' 월 구좌에도 함께 더해져요.</p>'
     + '<div class="modal-actions"><button class="btn ghost" data-act="closeModal">취소</button>'
     +   '<button class="btn" data-act="kwonGujwaStatSave">저장</button></div>'
   );
@@ -3782,10 +3820,10 @@ document.addEventListener('click', function(e){
     case 'kwonGujwaStep': {
       var kwSnap = contestSnap(KWON_OWNER);
       var kwD = Number(t.getAttribute('data-d')) || 0;
-      state.kwonOwnGujwa = roundQty(kwonOwnGujwa() + kwD);
+      var kwStepRes = setKwonOwnGujwa(kwonOwnGujwa() + kwD);
       save(); renderAll();
       if (kwD > 0) floatUp(e.clientX, e.clientY, '+' + fmtNum(kwD));
-      contestCelebrateIfNew(KWON_OWNER, kwSnap);
+      if (!contestCelebrateIfNew(KWON_OWNER, kwSnap)) statLinkNotice(kwStepRes);
       break;
     }
 
@@ -3803,13 +3841,13 @@ document.addEventListener('click', function(e){
       if (isNaN(kwVal)) { toast('개인 구좌 숫자를 적어 주세요 (예: 1.5)'); return; }
       var kwSnap = contestSnap(KWON_OWNER);
       var kwAllWas = allStarOf(KWON_OWNER).on;
-      state.kwonOwnGujwa = kwVal;
+      var kwRes = setKwonOwnGujwa(kwVal);
       save(); closeModal(); renderAll();
       if (!contestCelebrateIfNew(KWON_OWNER, kwSnap)) {
         if (!kwAllWas && allStarOf(KWON_OWNER).on) {
           celebrate('🌟', ownerById(KWON_OWNER).short+' All Star 달성!', '모든 실적 항목이 목표 이상이에요');
           chime();
-        } else {
+        } else if (!statLinkNotice(kwRes)) {
           toast('개인 구좌를 ' + fmtNum(kwVal) + '구좌로 바꿨어요');
         }
       }
@@ -3825,13 +3863,13 @@ document.addEventListener('click', function(e){
       if (!kgItem) { toast(ownerById(KWON_OWNER).short+' 팀 구좌 항목을 찾지 못했어요'); return; }
       var kgSnap = contestSnap(KWON_OWNER);
       var kgAllWas = allStarOf(KWON_OWNER).on;
-      state.kwonOwnGujwa = kgOwn;
-      var kgRes = setStatCur(KWON_OWNER, kgItem.id, kgTeam);
+      var kgOwnRes = setKwonOwnGujwa(kgOwn);          /* 개인 Δ → 국장 월 구좌 */
+      var kgRes = setStatCur(KWON_OWNER, kgItem.id, kgTeam);   /* 팀 Δ → 국장 월 구좌(구좌 줄) */
       save(); closeModal(); renderAll();
-      if (!(kgRes && kgRes.link)) {
+      var kgLinked = statLinkNoticeList([kgOwnRes && kgOwnRes.link, kgRes && kgRes.link]);
+      if (!kgLinked) {
         toast('구좌 실적을 개인 ' + fmtNum(kgOwn) + ' + 팀 ' + fmtNum(kgTeam) + ' = ' + fmtNum(kwonGujwaTotal()) + '구좌로 바꿨어요');
       }
-      statLinkNotice(kgRes);
       if (!contestCelebrateIfNew(KWON_OWNER, kgSnap) && !kgAllWas && allStarOf(KWON_OWNER).on) {
         celebrate('🌟', ownerById(KWON_OWNER).short+' All Star 달성!', '모든 실적 항목이 목표 이상이에요');
         chime();
