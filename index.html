@@ -1110,7 +1110,7 @@ var ALLSTAR_DUE_DEFAULT = '2026-12-24';   /* 이번 달 All Star 달성 기한 (
 /* 12월 본사·본부 컨테스트 — 숫자는 이미 있는 실적 칸을 그대로 본다.
    · 본인 구좌       → st_so_gujwa
    · 팀장 개인 구좌  → state.kwonOwnGujwa (All Star 항목과 별개로 세는 수 · 바뀐 만큼 국장 월 구좌에 연동)
-   · 팀장 팀 구좌    → st_kwon_gujwa (바뀐 만큼 국장 월 구좌에 연동)
+   · 팀장 팀 구좌    → st_kwon_gujwa + 개인 구좌 합계 (컨테스트 카드에서는 '개인+팀'으로 봄 · 바뀐 만큼 국장 월 구좌에 연동)
    · 국장 지역국 구좌 → st_ima_gujwa
    저장하는 값을 새로 늘리지 않고(이미 입력해 둔 실적이 그대로 살아 있게),
    구좌 수에 따라 어느 시상 단계까지 왔는지만 계산한다. */
@@ -1136,7 +1136,7 @@ var CONTEST_TRACKS = {
       { n:1, due:'2026-12-04', tag:'경북 IB1',   prize:'크리스마스 케익' },
       { n:3, due:'2026-12-04', tag:'본사 1차',   prize:'5만원 + 럭키복권 1매' }
     ] },
-    { key:'kwon_team', emoji:'👥', title:'팀 구좌', statId:'st_kwon_gujwa', max:35, steps:[
+    { key:'kwon_team', emoji:'👥', title:'팀 구좌(개인+팀)', teamTotal:true, statId:'st_kwon_gujwa', max:35, steps:[
       { n:7,  due:'2026-12-11', tag:'경북 IB2',          prize:'신세계 5만원' },
       { n:10, due:'2026-12-11', tag:'본사 2차',          prize:'10만원 + 럭키복권 1매' },
       { n:15, due:'2026-12-31', tag:'지도팀장 All-Star', prize:'상장 + 5만원' },
@@ -1678,6 +1678,7 @@ function statItemOf(ownerId, id){
   return null;
 }
 function contestCurOf(ownerId, track){
+  if (track.teamTotal) return kwonGujwaTotal();   /* 개인 구좌 + 팀 구좌 합산 */
   if (track.own) return kwonOwnGujwa();
   var it = statItemOf(ownerId, track.statId);
   return it ? statCur(it) : 0;
