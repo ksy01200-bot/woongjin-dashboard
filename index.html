@@ -918,7 +918,9 @@ html.locked .lock-screen{
 var STORAGE_KEY = 'woongjin12Dashboard.v1';
 var WEATHER_KEY = 'woongjin12Dashboard.weather.v1';
 var MONTH_SNAP_KEY = 'woongjin12Dashboard.monthSnapshot.v1';   /* 달이 바뀔 때 남기는 지난달 숫자 */
-/* 시드 12 = 12/7 할 일 2건(프리드 해지 · 애니디바이스 확인)을 실명 없는 개인 일정으로 추가,
+/* 시드 13 = 매주 금요일 15:00 개인 일정(수업)을 다음 주(12/14~)부터 매주 목요일 17:00로 옮김
+   (기존 일정은 12/11까지 유지 · 주간 일정에 fromDate/untilDate 지원 추가), ※공개 소스에는 실명이 없어 제목은 기존 제목 + ' 수업'으로 만든다,
+   시드 12 = 12/7 할 일 2건(프리드 해지 · 애니디바이스 확인)을 실명 없는 개인 일정으로 추가,
    시드 11 = 12/7 해피콜 요청 2건(10:00 · 13:30)을 개인 일정으로 추가,
    시드 10 = 12월 열정35 팀장교육(12/2 10:00 · 지역국 공통)과 리더스 교육(12/14 14:00 · 국장님) 2건을
    지역국 공통일정으로 추가,
@@ -928,7 +930,7 @@ var MONTH_SNAP_KEY = 'woongjin12Dashboard.monthSnapshot.v1';   /* 달이 바뀔 
    시드 7 = 12월 본사·본부 컨테스트 반영(All Star 기한 12/24 · 팀장 '업무등록' 이름),
    시드 6 = 소스에서 개인정보(이름·고객·일정·실적) 시드를 걷어낸 버전.
    저장된 기기의 기록은 그대로 두고 이름·기한·공통일정만 새 기준으로 옮긴다. */
-var SEED_VERSION = 12;
+var SEED_VERSION = 13;
 var REGION_NAME = '대구중부 12지역국';
 var MY_DEADLINE = '2026-12-24';
 var MY_ID = 'soyeon';
@@ -1385,6 +1387,35 @@ function normalize(src){
       if (!exists) out.schedules.push(JSON.parse(JSON.stringify(seed)));
     });
   }
+  /* 시드 13: 매주 금요일 15:00 개인 수업 일정을 '다음 주부터 매주 목요일 17:00'로 옮긴다.
+     · 이번 주 금요일(12/11)까지는 기존 일정을 그대로 두고(untilDate = 12/13),
+       다음 주 월요일(12/14)부터 새 요일·시간이 보이도록 fromDate 를 둔다.
+     · 제목은 기존 제목 뒤에 ' 수업'만 붙여 만든다 (이 파일은 공개 저장소에 올라가므로 실명을 쓰지 않는다).
+     · 기존 일정·실적·할 일은 건드리지 않고, 사용자가 이미 만들었으면 건너뛴다. */
+  if (seedBefore < 13) {
+    var krsOld = out.schedules.filter(function(x){ return x && x.id === 'sc_krs_fri'; })[0];
+    if (krsOld) {
+      if (!krsOld.untilDate) krsOld.untilDate = '2026-12-13';
+      var krsThuExists = out.schedules.some(function(x){ return x && x.id === 'sc_krs_thu'; });
+      if (!krsThuExists) {
+        var krsTitle = String(krsOld.title || '').trim();
+        out.schedules.push({
+          id: 'sc_krs_thu',
+          short: krsOld.short || '',
+          kind: 'weekly',
+          day: 4,                       /* 1=월 … 4=목 … 7=일 */
+          date: null,
+          endDate: null,
+          fromDate: '2026-12-14',       /* 다음 주 월요일부터 · 첫 목요일은 12/17 */
+          start: '17:00',
+          end: krsOld.end || '',
+          title: krsTitle ? (/수업$/.test(krsTitle) ? krsTitle : (krsTitle + ' 수업')) : '수업',
+          owner: krsOld.owner || 'soyeon',
+          note: '매주 목요일 17:00 고정 · 다음주부터 변경'
+        });
+      }
+    }
+  }
   out.deadlines.forEach(function(x){
     if (!x.id) x.id = uid('dl');
     if (!x.owner) x.owner = 'common';
@@ -1529,7 +1560,12 @@ function ownerMatch(o, filter){ return !filter || filter === 'all' || o === filt
 function schedulesForDate(ds){
   var idx = wdIdx(parseYmd(ds));
   return state.schedules.filter(function(s){
-    if (s.kind === 'weekly') return Number(s.day) === idx;
+    if (s.kind === 'weekly') {
+      /* 주간 반복이라도 fromDate·untilDate 가 있으면 그 기간 안에서만 보인다 */
+      if (s.fromDate && ds < s.fromDate) return false;
+      if (s.untilDate && ds > s.untilDate) return false;
+      return Number(s.day) === idx;
+    }
     if (s.date === ds) return true;
     return !!(s.endDate && s.date < ds && ds <= s.endDate);
   }).slice().sort(byStart);
