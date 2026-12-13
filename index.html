@@ -1695,11 +1695,11 @@ function ownerDayCount(ds, ownerId){
 }
 function weekDates(){
   var base = state.ui.weekAnchor ? parseYmd(state.ui.weekAnchor) : nowDate();
-  var idx = wdIdx(base);
-  var mon = new Date(base.getFullYear(), base.getMonth(), base.getDate() - (idx-1));
+  /* 일요일 시작 (달력과 같은 순서) */
+  var sun = new Date(base.getFullYear(), base.getMonth(), base.getDate() - base.getDay());
   var arr = [];
   for (var i=0;i<7;i++){
-    var d = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate()+i);
+    var d = new Date(sun.getFullYear(), sun.getMonth(), sun.getDate()+i);
     arr.push(ymd(d));
   }
   return arr;
@@ -1707,7 +1707,7 @@ function weekDates(){
 function monthGrid(ym){
   var y = Number(ym.slice(0,4)), m = Number(ym.slice(5,7));
   var first = new Date(y, m-1, 1);
-  var pad = wdIdx(first) - 1;              /* 월요일 시작 */
+  var pad = first.getDay();                /* 일요일 시작 */
   var days = new Date(y, m, 0).getDate();
   var cells = [];
   for (var i=0;i<pad;i++) cells.push(null);
@@ -2688,7 +2688,7 @@ function monthView(){
   var y = ym.slice(0,4), mo = Number(ym.slice(5,7));
   /* 달력에 칩으로 보일 사람: 전체면 내 일정, 공통만 고르면 null */
   var focus = (f === 'common') ? null : (f === 'all' ? MY_ID : f);
-  var head = '<div class="cal-h">'+['월','화','수','목','금','토','일'].map(function(d){ return '<span>'+d+'</span>'; }).join('')+'</div>';
+  var head = '<div class="cal-h">'+['일','월','화','수','목','금','토'].map(function(d){ return '<span>'+d+'</span>'; }).join('')+'</div>';
 
   var grid = cells.map(function(ds){
     if (!ds) return '<span class="cal-e"></span>';
