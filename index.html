@@ -919,7 +919,13 @@ var STORAGE_KEY = 'woongjin12Dashboard.v1';
 var WEATHER_KEY = 'woongjin12Dashboard.weather.v1';
 var MONTH_SNAP_KEY = 'woongjin12Dashboard.monthSnapshot.v1';   /* 달이 바뀔 때 남기는 지난달 숫자 */
 var MONTH_ARCHIVE_KEY = 'woongjin12Dashboard.monthArchive.v1';  /* 달이 바뀌며 지운 지난달 마감·방문·공지 (기기에만, 최근 3달) */
-/* 시드 14 = 달이 바뀌면 지난 달 기록을 정리한다 (2026-12-10 요청: '월 바뀌면 삭제', '방문 고객도').
+/* 시드 15 = 담당자별 할 일·메모 카드가 날짜를 따라 새로 고침된다 (2026-12-17 요청:
+   '할일·메모카드는 매일 날짜 새로고침해주고 완료되면 화면에서 내용 지워줘').
+   · 카드 부제에 오늘 날짜(12월 17일 (목))를 보여 주고, 페이지를 열 때와 앱을 열어 둔 채 자정이 지날 때
+     오늘 날짜로 다시 그린다. 날짜가 바뀌면 state.taskDay 도 새 날로 옮긴다.
+   · 할 일을 체크해 완료하면 취소선으로 남기지 않고 목록에서 바로 지운다(기기에도 남기지 않음).
+     예전 버전에서 done 으로 남아 있던 항목도 이때 함께 걷어낸다. 미완료 할 일은 그대로 이어서 보여 준다.
+   시드 14 = 달이 바뀌면 지난 달 기록을 정리한다 (2026-12-10 요청: '월 바뀌면 삭제', '방문 고객도').
    기기에 남아 있던 11월 마감 10건(11/6~11/30)·11월 방문 고객·11월 시드 공지 2건(nt_edumom·nt_edu)을 걷어내고,
    이후로도 rolloverMonthIfNeeded 가 달이 바뀔 때마다 지난 달 마감·방문·월별 공지를 지운다.
    지운 항목은 기기(MONTH_ARCHIVE_KEY)에 최근 3달분만 보관하고, 일정·할 일·실적은 그대로 둔다.
@@ -935,8 +941,9 @@ var MONTH_ARCHIVE_KEY = 'woongjin12Dashboard.monthArchive.v1';  /* 달이 바뀌
    시드 7 = 12월 본사·본부 컨테스트 반영(All Star 기한 12/24 · 팀장 '업무등록' 이름),
    시드 6 = 소스에서 개인정보(이름·고객·일정·실적) 시드를 걷어낸 버전.
    저장된 기기의 기록은 그대로 두고 이름·기한·공통일정만 새 기준으로 옮긴다
-   (시드 14부터는 달이 바뀔 때 지난 달 마감·방문 고객·월별 공지도 정리한다). */
-var SEED_VERSION = 14;
+   (시드 14부터는 달이 바뀔 때 지난 달 마감·방문 고객·월별 공지도 정리하고,
+    시드 15부터는 할 일 카드가 날짜를 따라 새로 고침되며 완료한 할 일은 남기지 않는다). */
+var SEED_VERSION = 15;
 var REGION_NAME = '대구중부 12지역국';
 var MY_DEADLINE = '2026-12-24';
 var MY_ID = 'soyeon';
@@ -1198,6 +1205,7 @@ function defaultState(){
     ownerNames: null,         /* 담당자 이름(이 기기에만) — 없으면 역할 이름으로 보인다 */
     resetMonth: null,         /* 마지막으로 실적을 0에서 시작한 달 (YYYY-MM) */
     monthRolledAt: null,      /* 그 달로 넘어간 시각 */
+    taskDay: today(),         /* 담당자별 할 일 카드가 보여 주는 날짜 (YYYY-MM-DD) — 날마다 오늘로 새로 고침 */
     createdAt: new Date().toISOString(),
     stats: seedStats(),
     schedules: JSON.parse(JSON.stringify(SEED_SCHEDULES)),
@@ -1455,6 +1463,9 @@ function normalize(src){
     v.done = !!v.done;
   });
   out.tasks.forEach(function(t){ if (!t.id) t.id = uid('tk'); t.done = !!t.done; if (!t.owner) t.owner='common'; });
+  /* 시드 15: 완료한 할 일은 화면·목록·기기에 남기지 않는다 (예전에 done 으로 남아 있던 항목도 여기서 정리) */
+  out.tasks = out.tasks.filter(function(t){ return !t.done; });
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(out.taskDay || ''))) out.taskDay = today();
 
   /* 예전 버전(주간 기본)에서 올라오면 한 번만 달력형으로 바꿔 준다 */
   var beforeV2 = !(src.ui && Number(src.ui.schedVer) >= 2);
@@ -1584,6 +1595,17 @@ function rolloverMonthIfNeeded(st, parsed){
   MONTH_ROLLED = true;
   return true;
 }
+/* 담당자별 할 일·메모 — 날짜가 바뀌면 새 날로 넘긴다.
+   · 카드 부제의 날짜가 오늘로 새로 고침된다 (state.taskDay).
+   · 완료(done)로 남아 있던 항목은 이때 함께 지운다. 미완료 할 일은 그대로 이어서 보여 준다. */
+function rollTasksToToday(st){
+  var changed = false;
+  var before = (Array.isArray(st.tasks) ? st.tasks : []).length;
+  st.tasks = (Array.isArray(st.tasks) ? st.tasks : []).filter(function(t){ return !t.done; });
+  if (st.tasks.length !== before) changed = true;
+  if (st.taskDay !== today()) { st.taskDay = today(); changed = true; }
+  return changed;
+}
 function load(){
   try {
     var raw = localStorage.getItem(STORAGE_KEY);
@@ -1595,6 +1617,8 @@ function load(){
                    Number(parsed.seedVersion) !== SEED_VERSION)) dirty = true;
     /* 달이 바뀌었으면 실적을 0에서 새로 시작 (기존 기기만 — 새 기기는 빈 상태로 시작) */
     if (parsed && rolloverMonthIfNeeded(st, parsed)) dirty = true;
+    /* 담당자별 할 일: 날짜가 바뀌었으면 오늘 날짜로 넘기고, 완료로 남은 항목을 지운다 */
+    if (parsed && rollTasksToToday(st)) dirty = true;
     if (dirty) {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch(e){}
     }
@@ -2493,6 +2517,11 @@ function schedPersonChips(f){
   }).join('')+'</div>';
 }
 
+/* 할 일 카드 부제에 보일 오늘 날짜 (예: 12월 17일 (목)) */
+function taskDayLabel(){
+  var ds = today();
+  return kdate(ds)+' ('+WD[parseYmd(ds).getDay()]+')';
+}
 function tasksCard(){
   var f = state.ui.taskOwner;
   if (!isOwnerId(f)) f = TASK_OWNER_DEFAULT;
@@ -2509,7 +2538,7 @@ function tasksCard(){
 
   return '<div class="card">'
     + '<div class="card-h"><div><h2>✅ 담당자별 할 일 · 메모</h2>'
-    +   '<p class="sub">오늘 할 일을 빠르게 적고 콕 체크</p></div>'
+    +   '<p class="sub">'+taskDayLabel()+' · 오늘 할 일을 빠르게 적고 콕 체크</p></div>'
     +   '<span class="tk">'+countOpenTasks(f)+'개 남음</span></div>'
     + filterChips('task', f, true)
     + rows
@@ -3763,9 +3792,11 @@ document.addEventListener('click', function(e){
       var tid = t.getAttribute('data-id');
       var task = state.tasks.filter(function(x){ return x.id === tid; })[0];
       if (!task) return;
-      task.done = !task.done;
+      /* 완료한 할 일은 취소선으로 남기지 않고 화면·목록에서 바로 지운다 (기기에도 남기지 않음) */
+      state.tasks = state.tasks.filter(function(x){ return x.id !== tid; });
       save(); renderAll();
-      if (task.done) { floatUp(e.clientX, e.clientY, '✓'); chime(); }
+      floatUp(e.clientX, e.clientY, '✓'); chime();
+      toast('완료해서 목록에서 지웠어요');
       break;
     }
 
@@ -4714,6 +4745,13 @@ function boot(){
   renderAll();
   goToTab('home', { instant:true });
   loadWeather();
+  /* 앱을 열어 둔 채 자정이 지나면 그 자리에서 오늘 날짜로 새로 고친다
+     (할 일 카드 날짜·완료 항목 정리·머리글 날짜·날씨까지 하루 기준을 새로 맞춘다) */
+  setInterval(function(){
+    if (today() === state.taskDay) return;
+    rollTasksToToday(state); save(); renderAll(); loadWeather();
+    toast('날짜가 바뀌어 할 일 카드를 '+taskDayLabel()+'로 새로 고쳤어요');
+  }, 30000);
   /* 달이 바뀌어 실적을 0에서 시작했으면 한 번만 알려 준다 */
   if (MONTH_ROLLED) {
     setTimeout(function(){
